@@ -605,3 +605,8 @@ ul,ol{list-style:none}
 .tour-br{display:none}@media (min-width:901px){.tour-br{display:inline}}
 .tour-text .h2{font-size:clamp(2rem,3.3vw,3.3rem)}
 @media (max-width:900px){.tour-text .h2{font-size:clamp(1.9rem,8vw,2.6rem)}}
+
+/* ===== v5: content edits ===== */
+.pillars{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){ .pillars{grid-template-columns:repeat(2,1fr)} }
+.about-stats strong.stat-text{font-weight:500;color:var(--gold-deep)}
