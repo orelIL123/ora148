@@ -20,7 +20,8 @@
 <div class="loader" id="loader"><img src="assets/img/logo-white.png" alt="ORA148"><span class="loader-line"></span></div>
 
 <header class="nav" id="nav">
-  <a href="#top" class="nav-logo" aria-label="ORA148"><img src="assets/img/logo-white.png" alt="ORA148" class="logo-w"><img src="assets/img/logo-navy.png" alt="" class="logo-n"></a>
+  <div class="nav-pill">
+  <a href="#top" class="nav-logo" aria-label="ORA148"><img src="assets/img/logo-white.png" alt="ORA148" class="logo-w"></a>
   <nav class="nav-links" id="navLinks" aria-label="ניווט ראשי">
     <a href="#about" data-nav="about">אודות</a>
     <a href="#experience" data-nav="experience">החוויה</a>
@@ -35,8 +36,12 @@
     <a href="#contact" data-nav="contact">צור קשר</a>
     <a href="#contact" class="nav-menu-cta btn btn-gold">לתיאום שיחה</a>
   </nav>
-  <a href="#contact" class="btn btn-gold nav-cta">לתיאום שיחה</a>
-  <button class="burger" id="burger" aria-label="תפריט"><span></span><span></span></button>
+  </div>
+
+  <div class="nav-side">
+    <a href="#contact" class="btn btn-gold nav-cta pill">לתיאום שיחה</a>
+    <button class="burger glass pill" id="burger" aria-label="תפריט"><span></span><span></span></button>
+  </div>
 </header>
 
 <main id="top">
@@ -135,6 +140,34 @@
 </section>
 
 <!-- ============ UNIQUENESS ============ -->
+<!-- ============ TOUR VIDEO (mid-page) ============ -->
+<section class="tour" id="tour">
+  <div class="tour-bg" aria-hidden="true"><img src="assets/img/tour-poster.webp" alt="" loading="lazy"></div>
+  <div class="tour-pin">
+    <div class="container tour-grid">
+      <div class="tour-text">
+        <p class="eyebrow light-eyebrow">סיור בפרויקט</p>
+        <h2 class="h2 light">נסו לדמיין את עצמכם בפרויקט –<br class="tour-br"> <span class="gold">כל יום הוא חוויה אחרת</span></h2>
+        <p class="tour-lead">פרויקט בוטיק על גבול הים באורקליני</p>
+        <ul class="tour-points glass">
+          <li><b>אווירת ריזורט אירופאי</b><span>חוויית מגורים יוקרתית ומושלמת</span></li>
+          <li><b>מתחם שחייה יוקרתי</b><span>בריכה של 25×7.5 מטר + 2 ג׳קוזי</span></li>
+          <li><b>עיצוב מודרני</b><span>אדריכלות עכשווית ומתקדמת</span></li>
+        </ul>
+        <a href="#contact" class="btn btn-gold">לפרטים ותיאום שיחה</a>
+      </div>
+      <div class="tour-video-wrap">
+        <div class="tour-frame">
+          <video class="tour-video" muted loop playsinline preload="none" poster="assets/img/tour-poster.webp" aria-label="סרטון סיור בפרויקט ORA148">
+            <source src="videos/ora148-tour-720.mp4" type="video/mp4">
+          </video>
+          <div class="tour-frame-glass glass" aria-hidden="true"><img src="assets/img/logo-white.png" alt=""><span>סיור בפרויקט</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="unique section dark" id="unique">
   <div class="container unique-grid">
     <div class="unique-media"><div class="img-reveal tall"><img src="assets/img/pool-hills.webp" alt="מתחם הבריכה" loading="lazy" class="parallax-img"></div></div>
@@ -289,13 +322,14 @@
 
 <!-- ============ APARTMENTS ============ -->
 <section class="apts section cream" id="apartments">
-  <div class="apts-hero"><img src="assets/img/kitchen.webp" alt="" loading="lazy" class="parallax-img"><h2>סוגי הדירות</h2></div>
-  <div class="container">
+  <div class="apts-hero"><img src="assets/img/kitchen.webp" alt="" loading="lazy"><h2>סוגי הדירות</h2>
     <div class="apt-tabs" role="tablist">
       <button class="apt-tab active" data-apt="0">Studio</button>
       <button class="apt-tab" data-apt="1">One Bedroom</button>
       <button class="apt-tab" data-apt="2">Two Bedroom</button>
     </div>
+  </div>
+  <div class="container">
     <div class="apt-panels">
       <div class="apt-panel active">
         <div class="apt-plan"><img src="assets/img/plan-studio.webp" alt="תוכנית דירת סטודיו" loading="lazy"></div>

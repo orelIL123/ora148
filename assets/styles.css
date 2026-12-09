@@ -479,3 +479,129 @@ ul,ol{list-style:none}
   .nav.open .logo-n{display:none}.nav.open .logo-w{display:block}
   .nav.open{background:transparent;backdrop-filter:none;box-shadow:none}
 }
+
+/* =====================================================================
+   v4: 88-inspired floating glass header + frosted glass panels + tour video
+   ===================================================================== */
+.glass{
+  background:rgba(8,18,36,.5);
+  -webkit-backdrop-filter:blur(30px) saturate(140%);backdrop-filter:blur(30px) saturate(140%);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 12px 40px rgba(4,10,22,.25),inset 0 1px 0 rgba(255,255,255,.08);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .glass{background:rgba(8,18,36,.88)} }
+.pill{border-radius:12px}
+
+/* header: floating pills, transparent bar, same look on scroll */
+.nav,.nav.scrolled{padding:14px clamp(14px,3vw,44px);background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;justify-content:space-between;pointer-events:none;align-items:flex-start}
+.nav::before,.nav.scrolled::before{display:none}
+.nav .nav-pill,.nav .nav-side,.nav-menu-cta,.nav.open .nav-links{pointer-events:auto}
+.nav-pill{display:flex;align-items:center;gap:clamp(18px,2.4vw,40px);padding:0 clamp(18px,2vw,32px);min-height:58px;transition:background .5s var(--ease),box-shadow .5s var(--ease)}
+.nav-side{display:flex;align-items:center;gap:10px;min-height:58px}
+.nav-logo img{height:30px}
+.nav-links,.nav.scrolled .nav-links{font-size:.95rem;color:rgba(255,255,255,.92);gap:clamp(12px,1.5vw,26px)}
+.nav-links a{padding:18px 0 16px}
+.nav-links a::after{bottom:12px;height:2px;border-radius:2px;background:var(--gold-grad)}
+.nav-links a.active{color:var(--gold2)}
+.nav-cta.pill{padding:0 26px;min-height:58px;border-radius:12px;display:inline-flex;align-items:center;font-weight:500;letter-spacing:.01em}
+.burger.pill{width:58px;height:58px;background:rgba(8,18,36,.5)}
+.burger span{background:#fff !important}
+.nav.scrolled .nav-pill{background:rgba(8,18,36,.62)}
+
+@media (max-width:1240px) and (min-width:1101px){ .nav-links{gap:11px;font-size:.86rem} .nav-pill{gap:20px} }
+@media (max-width:1100px){
+  .nav,.nav.scrolled{padding:10px 12px}
+  .nav-pill{padding:0 16px;min-height:52px}
+  .nav-logo img{height:26px}
+  .nav-side{min-height:52px;gap:8px}
+  .nav-cta.pill{min-height:52px;padding:0 16px;font-size:.86rem}
+  .burger.pill{width:52px;height:52px}
+  .nav-links{position:fixed;top:72px;inset-inline:12px;bottom:auto;height:auto;max-height:calc(100dvh - 86px);
+    background:rgba(8,18,36,.72);-webkit-backdrop-filter:blur(34px) saturate(140%);backdrop-filter:blur(34px) saturate(140%);
+    border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px 20px 26px;justify-content:flex-start;font-size:1.2rem;
+    transform:translateY(-12px);transition:opacity .45s var(--ease),transform .45s var(--ease),visibility .45s;z-index:-1}
+  .nav.open .nav-links{transform:none}
+  .nav-links a:not(.nav-menu-cta){padding:12px 0}
+  .nav-menu-cta{border-radius:12px}
+}
+@media (max-width:380px){ .nav-cta.pill{padding:0 12px;font-size:.8rem} }
+
+/* ---------- tour video (mid-page) ---------- */
+.tour{position:relative;background:var(--navy);overflow:hidden;color:#fff}
+.tour-bg{position:absolute;inset:-6%;z-index:0}
+.tour-bg img{width:100%;height:100%;object-fit:cover;filter:blur(38px) saturate(110%) brightness(.6);transform:scale(1.15)}
+.tour::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(80% 70% at 50% 50%,rgba(8,18,36,.35),rgba(8,18,36,.82));pointer-events:none}
+.tour-pin{position:relative;z-index:2;min-height:100svh;display:flex;align-items:center;padding:clamp(90px,10vh,120px) 0}
+.tour-grid{display:grid;grid-template-columns:minmax(0,640px) minmax(0,460px);justify-content:center;gap:clamp(30px,5vw,90px);align-items:center}
+.tour-text{max-width:620px}
+.tour-text .gold{color:var(--gold2)}
+.tour-lead{font-size:clamp(1.05rem,1.5vw,1.3rem);color:rgba(255,255,255,.85);font-weight:300;margin-top:6px}
+.tour-points{list-style:none;margin:30px 0 34px;padding:8px 26px;border-radius:20px;max-width:560px;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(40px) saturate(140%);backdrop-filter:blur(40px) saturate(140%)}
+.tour-points li{display:flex;flex-direction:column;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.tour-points li:last-child{border-bottom:0}
+.tour-points b{font-weight:500;font-size:1.12rem;color:var(--gold2)}
+.tour-points span{font-weight:300;color:rgba(255,255,255,.82)}
+
+.tour-video-wrap{display:flex;justify-content:center}
+.tour-frame{position:relative;aspect-ratio:9/16;height:min(84svh,820px);max-width:100%;border-radius:28px;overflow:hidden;
+  border:1px solid rgba(236,212,138,.35);
+  box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 10px rgba(255,255,255,.04),inset 0 0 0 1px rgba(255,255,255,.08);
+  background:#0b1a33;will-change:transform,clip-path}
+.tour-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tour-frame-glass{position:absolute;z-index:3;bottom:18px;left:18px;right:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 18px;border-radius:15px;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(30px) saturate(140%);backdrop-filter:blur(30px) saturate(140%);color:#fff;font-size:.92rem;letter-spacing:.02em}
+.tour-frame-glass img{height:22px;width:auto}
+
+@media (max-width:900px){
+  .tour-pin{min-height:0;padding:90px 0 90px}
+  .tour-grid{grid-template-columns:1fr;gap:34px;text-align:center}
+  .tour-text .eyebrow{justify-content:center}
+  .tour-points{text-align:right;margin:26px auto 28px}
+  .tour-frame{height:min(72svh,640px);border-radius:24px}
+  .tour-video-wrap{order:2}
+}
+
+/* ---------- frosted glass panels (88-style tabs/glass) ---------- */
+.apts-hero{display:flex;flex-direction:column;gap:clamp(22px,3vw,40px)}
+.apts-hero .apt-tabs{position:relative;z-index:3;margin:0 auto}
+.apt-tabs{background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(60px) saturate(150%);backdrop-filter:blur(60px) saturate(150%);
+  border:1px solid rgba(255,255,255,.22);border-radius:15px;padding:10px;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.apt-tab{color:rgba(255,255,255,.82);border-radius:10px}
+.apt-tab:hover{color:#fff}
+.apt-tab.active{background:var(--gold-grad);color:var(--navy)}
+
+.exp-caption{padding:22px 28px 24px;border-radius:20px;background:rgba(255,255,255,.07);
+  -webkit-backdrop-filter:blur(26px) saturate(140%);backdrop-filter:blur(26px) saturate(140%);
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 50px rgba(0,0,0,.22)}
+.exp-caption p{color:rgba(255,255,255,.92)}
+
+.ccard{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(34px) saturate(140%);backdrop-filter:blur(34px) saturate(140%);
+  border:1px solid rgba(255,255,255,.16);border-top:2px solid var(--gold);border-radius:20px}
+
+.hero-badges span{background:rgba(8,18,36,.45);-webkit-backdrop-filter:blur(30px) saturate(140%);backdrop-filter:blur(30px) saturate(140%)}
+
+@media (max-width:700px){
+  .exp-caption{padding:16px 18px 18px;border-radius:16px;bottom:70px}
+}
+
+/* v4 fixes: keep glass pills dark navy everywhere; drop old scrolled logo swap */
+.nav.scrolled .logo-w{display:block}
+.nav-pill,.nav.scrolled .nav-pill,.burger.pill{background:rgba(9,20,40,.72)}
+.nav.scrolled .nav-pill{box-shadow:0 14px 40px rgba(4,10,22,.28),inset 0 1px 0 rgba(255,255,255,.08)}
+
+.nav-links a.active,.nav.scrolled .nav-links a.active{color:var(--gold2)}
+
+/* v4: glass via ::before so the mobile menu (fixed) is positioned against the viewport */
+.nav-pill{position:relative;background:none !important;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none}
+.nav-pill::before{content:"";position:absolute;inset:0;border-radius:12px;z-index:-1;
+  background:rgba(9,20,40,.84);-webkit-backdrop-filter:blur(30px) saturate(140%);backdrop-filter:blur(30px) saturate(140%);
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 40px rgba(4,10,22,.28),inset 0 1px 0 rgba(255,255,255,.08)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .nav-pill::before{background:rgba(9,20,40,.92)} }
+.burger.pill{position:relative;background:none;border:0;box-shadow:none;overflow:hidden}
+.burger.pill::before{content:"";position:absolute;inset:0;border-radius:12px;z-index:-1;
+  background:rgba(9,20,40,.84);-webkit-backdrop-filter:blur(30px) saturate(140%);backdrop-filter:blur(30px) saturate(140%);
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 40px rgba(4,10,22,.28)}
+.tour-frame-glass{background:rgba(8,18,36,.42);border-color:rgba(236,212,138,.3)}
+.tour-br{display:none}@media (min-width:901px){.tour-br{display:inline}}
+.tour-text .h2{font-size:clamp(2rem,3.3vw,3.3rem)}
+@media (max-width:900px){.tour-text .h2{font-size:clamp(1.9rem,8vw,2.6rem)}}

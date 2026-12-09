@@ -186,3 +186,39 @@ if (reduce || !window.gsap) {
   window.addEventListener('resize', spy);
   setTimeout(spy, 600);
 })();
+
+/* ---------- v4: mid-page tour video (scroll-driven framed reveal) ---------- */
+(() => {
+  const sec = document.querySelector('.tour'); if (!sec) return;
+  const video = sec.querySelector('.tour-video');
+  const frame = sec.querySelector('.tour-frame');
+  const glass = sec.querySelector('.tour-frame-glass');
+
+  /* play only while in view (saves battery / data) */
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { if (video.preload === 'none') video.preload = 'auto'; video.play().catch(() => {}); }
+      else video.pause();
+    }), { threshold: 0.2 });
+    io.observe(frame);
+  } else { video.play().catch(() => {}); }
+
+  if (reduce || !window.gsap) return;
+  const mm = gsap.matchMedia();
+  gsap.fromTo(sec.querySelectorAll('.tour-text > *'), { opacity: 0, y: 50 }, { opacity: 1, y: 0, stagger: .1, duration: 1.1, ease: 'expo.out',
+    scrollTrigger: { trigger: sec, start: 'top 70%' } });
+  mm.add('(min-width: 901px)', () => {
+    const t = gsap.timeline({
+      scrollTrigger: { trigger: sec, start: 'top top', end: '+=120%', pin: '.tour-pin', scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true }
+    });
+    t.fromTo(frame, { scale: 1, clipPath: 'inset(13% 11% 13% 11% round 36px)', borderRadius: '36px' },
+                    { scale: 1, clipPath: 'inset(0% 0% 0% 0% round 28px)', borderRadius: '28px', ease: 'power1.inOut', duration: .65 }, 0)
+     .fromTo(glass, { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: 'power2.out', duration: .3 }, .45)
+     .to({}, { duration: .3 });
+  });
+  mm.add('(max-width: 900px)', () => {
+    gsap.fromTo(frame, { scale: .8, clipPath: 'inset(10% 8% 10% 8% round 36px)' },
+      { scale: 1, clipPath: 'inset(0% 0% 0% 0% round 24px)', ease: 'none',
+        scrollTrigger: { trigger: frame, start: 'top 95%', end: 'center 55%', scrub: 0.6 } });
+  });
+})();
