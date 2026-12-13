@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="oraNavyMap" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.10 0.10 0.10 0 0.02  0.16 0.16 0.16 0 0.045  0.30 0.30 0.30 0 0.09  0 0 0 1 0"/></filter></svg>
 <div class="loader" id="loader"><img src="assets/img/logo-white.png" alt="ORA148"><span class="loader-line"></span></div>
 
 <header class="nav" id="nav">
@@ -496,9 +497,44 @@
   <p class="copy">© ORA148 · Boutique Investment Group</p>
 </footer>
 
+<!-- v7: floating side widgets -->
+<div class="side-widgets" id="sideWidgets" aria-label="קיצורי דרך">
+  <a class="sw-btn sw-wa" id="waBtn" href="https://wa.me/972546645819?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98%20ORA148" target="_blank" rel="noopener" aria-label="שלחו הודעת WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C8.86 3 3.02 8.83 3.02 16c0 2.3.6 4.54 1.75 6.52L3 29l6.66-1.74A13 13 0 0 0 16.04 29C23.22 29 29 23.17 29 16S23.22 3 16.04 3Zm0 23.8c-1.97 0-3.9-.53-5.58-1.53l-.4-.24-3.95 1.03 1.05-3.85-.26-.4a10.76 10.76 0 0 1-1.66-5.8c0-5.97 4.86-10.82 10.8-10.82 5.96 0 10.8 4.85 10.8 10.82s-4.84 10.79-10.8 10.79Zm5.93-8.08c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.73.16-.22.32-.84 1.06-1.03 1.27-.19.22-.38.24-.7.08-.32-.16-1.37-.5-2.6-1.6-.96-.86-1.61-1.92-1.8-2.24-.19-.32-.02-.5.14-.66.15-.14.33-.38.49-.57.16-.19.22-.32.33-.54.11-.22.05-.41-.03-.57-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.55-.73-.56h-.62c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.71s1.17 3.15 1.33 3.36c.16.22 2.3 3.5 5.56 4.91.78.34 1.38.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.79 2.19-1.54.27-.76.27-1.41.19-1.54-.08-.14-.3-.22-.62-.38Z"/></svg><span class="sw-label">WhatsApp</span>
+  </a>
+  <button type="button" class="sw-btn sw-map" id="mapBtn" aria-haspopup="dialog" aria-controls="mapModal" aria-expanded="false" aria-label="הצגת מיקום הפרויקט על המפה">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m3 6.5 6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span class="sw-label">מפה</span>
+  </button>
+</div>
+
+<div class="map-modal" id="mapModal" aria-hidden="true">
+  <div class="map-modal-backdrop" data-map-close></div>
+  <div class="map-modal-panel" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle" tabindex="-1">
+    <button type="button" class="map-modal-close" data-map-close aria-label="סגירת המפה">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="map-modal-head">
+      <p class="eyebrow light-eyebrow">מיקום הפרויקט</p>
+      <h2 id="mapModalTitle">אורקליני, לרנקה – קפריסין</h2>
+      <p class="map-modal-sub">על גבול הים · 15 דקות ממרכז לרנקה ומשדה התעופה</p>
+    </div>
+    <div class="map-modal-map" id="mapModalMap" dir="ltr">
+      <div class="map-modal-loading" aria-hidden="true"><span class="map-modal-spinner"></span></div>
+    </div>
+    <div class="map-modal-foot">
+      <p class="coords" dir="ltr"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>34.980539, 33.663973</p>
+      <div class="map-modal-btns">
+        <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&destination=34.980539,33.663973" target="_blank" rel="noopener">ניווט ב־Google Maps</a>
+        <a class="btn btn-waze" href="https://waze.com/ul?ll=34.980539,33.663973&navigate=yes" target="_blank" rel="noopener">ניווט ב־Waze</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <a href="#contact" class="float-cta" aria-label="צור קשר">צור קשר</a>
 
 <script src="assets/js/vendor.js"></script>
 <script src="assets/main.js"></script>
+<script src="assets/widgets.js"></script>
 </body>
 </html>
