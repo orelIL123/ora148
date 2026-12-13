@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ORA148 · ניהול</title>
+<link rel="icon" href="assets/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2140;--navy2:#16294b;--gold:#d4af37;--gold2:#ecd48a;--cream:#f8f4ec}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;font-family:'Heebo',system-ui,sans-serif;color:#fff;background:radial-gradient(120% 80% at 50% 0%,#1d3358 0%,#0f2140 55%,#08152a 100%);display:grid;place-items:center;padding:24px}
+.card{width:min(520px,100%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:34px 30px;backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.logo{display:block;height:34px;margin:0 auto 22px}
+h1{font-weight:300;font-size:1.7rem;text-align:center;margin:0 0 6px}
+.sub{text-align:center;color:rgba(255,255,255,.65);margin:0 0 26px;font-size:.95rem}
+label{display:block;font-size:.9rem;color:var(--gold2);margin:16px 0 6px}
+input[type=password],input[type=number]{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(8,18,36,.55);color:#fff;font:inherit;font-size:1.05rem}
+input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.btn{display:inline-flex;justify-content:center;align-items:center;width:100%;margin-top:22px;padding:14px 22px;border:0;border-radius:12px;background:linear-gradient(135deg,#f7e29b,#e3be45 38%,#d4af37 62%,#c8a02c);color:var(--navy);font:inherit;font-weight:600;font-size:1rem;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:400}
+.msg{min-height:1.4em;margin:14px 0 0;text-align:center;font-size:.95rem}
+.msg.err{color:#ff9b8f}.msg.ok{color:#9fe3b0}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(8,18,36,.5);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 18px}
+.sw b{display:block;font-weight:500;font-size:1.05rem}
+.sw small{color:rgba(255,255,255,.6)}
+.toggle{position:relative;width:62px;height:34px;flex:none}
+.toggle input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;z-index:2}
+.toggle span{position:absolute;inset:0;border-radius:999px;background:#51607a;transition:.3s}
+.toggle span::after{content:"";position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.3s}
+.toggle input:checked+span{background:linear-gradient(135deg,#e3be45,#c8a02c)}
+.toggle input:checked+span::after{right:32px}
+.status{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.82rem;margin-top:4px}
+.status.on{background:rgba(159,227,176,.18);color:#9fe3b0}.status.off{background:rgba(255,155,143,.18);color:#ff9b8f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.grid .full{grid-column:1/-1}
+.hint{font-size:.82rem;color:rgba(255,255,255,.5);margin:8px 0 0}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" src="assets/img/logo-white.png" alt="ORA148">
+  <h1>ניהול האתר</h1>
+  <p class="sub" id="sub">הזינו סיסמה כדי להמשיך</p>
+
+  <form id="login">
+    <label for="pw">סיסמה</label>
+    <input id="pw" type="password" autocomplete="current-password" required autofocus>
+    <button class="btn" type="submit">כניסה</button>
+  </form>
+
+  <section id="panel" hidden>
+    <div class="sw">
+      <div>
+        <b>הצגת מחירים באתר</b>
+        <small>כבוי = יוצג "צרו קשר לקבלת מחירים"</small><br>
+        <span class="status off" id="status">מוסתרים</span>
+      </div>
+      <label class="toggle" aria-label="הצגת מחירים"><input type="checkbox" id="vis"><span></span></label>
+    </div>
+
+    <div class="grid">
+      <div><label for="p-studio">Studio (€)</label><input id="p-studio" type="number" min="1" step="1" inputmode="numeric"></div>
+      <div><label for="p-one">One Bedroom · דרום (€)</label><input id="p-one" type="number" min="1" step="1" inputmode="numeric"></div>
+      <div><label for="p-two">Two Bedroom · דרום (€)</label><input id="p-two" type="number" min="1" step="1" inputmode="numeric"></div>
+      <div><label for="p-penthouse">פנטהאוז, למ״ר (€)</label><input id="p-penthouse" type="number" min="1" step="1" inputmode="numeric"></div>
+      <p class="hint full">המחירים באתר מוצגים "בתוספת מע״מ".</p>
+    </div>
+
+    <button class="btn" id="save" type="button">שמירה</button>
+    <button class="btn ghost" id="logout" type="button">התנתקות</button>
+  </section>
+
+  <p class="msg" id="msg" role="status"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const msg = (t, c) => { $('msg').textContent = t || ''; $('msg').className = 'msg ' + (c || ''); };
+const api = (body) => fetch('/api/admin', body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), credentials: 'same-origin' } : { credentials: 'same-origin', cache: 'no-store' });
+const keys = ['studio', 'one', 'two', 'penthouse'];
+function show(d) {
+  $('login').hidden = true; $('panel').hidden = false; $('sub').textContent = 'שליטה בהצגת המחירים';
+  $('vis').checked = !!d.visible; paint();
+  keys.forEach(k => { $('p-' + k).value = (d.prices && d.prices[k]) || ''; });
+}
+function paint() { const on = $('vis').checked; $('status').textContent = on ? 'מוצגים באתר' : 'מוסתרים'; $('status').className = 'status ' + (on ? 'on' : 'off'); }
+$('vis').addEventListener('change', paint);
+async function init() {
+  try { const r = await api(); if (r.ok) show(await r.json()); } catch (e) {}
+}
+$('login').addEventListener('submit', async e => {
+  e.preventDefault(); msg('בודק…');
+  try {
+    const r = await api({ action: 'login', password: $('pw').value });
+    if (r.status === 429) return msg('יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.', 'err');
+    if (!r.ok) return msg('סיסמה שגויה', 'err');
+    $('pw').value = ''; msg('');
+    const d = await (await api()).json(); show(d);
+  } catch (err) { msg('שגיאת רשת', 'err'); }
+});
+$('save').addEventListener('click', async () => {
+  const prices = {}; keys.forEach(k => { const v = $('p-' + k).value; if (v !== '') prices[k] = v; });
+  $('save').disabled = true; msg('שומר…');
+  try {
+    const r = await api({ action: 'save', visible: $('vis').checked, prices });
+    const d = await r.json();
+    if (!r.ok) return msg(r.status === 401 ? 'פג תוקף ההתחברות, התחברו שוב' : 'שגיאה בשמירה', 'err');
+    show(d); msg($('vis').checked ? 'נשמר – המחירים מוצגים באתר' : 'נשמר – המחירים מוסתרים באתר', 'ok');
+  } catch (err) { msg('שגיאת רשת', 'err'); } finally { $('save').disabled = false; }
+});
+$('logout').addEventListener('click', async () => { await api({ action: 'logout' }); location.reload(); });
+init();
+</script>
+</body>
+</html>

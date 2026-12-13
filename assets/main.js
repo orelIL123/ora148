@@ -222,3 +222,35 @@ if (reduce || !window.gsap) {
         scrollTrigger: { trigger: frame, start: 'top 95%', end: 'center 55%', scrub: 0.6 } });
   });
 })();
+
+/* ---------- v6: prices (shown/hidden from /admin; never in page source) ---------- */
+(() => {
+  const rows = document.querySelectorAll('[data-price]');
+  if (!rows.length) return;
+  const fmt = n => '€' + Number(n).toLocaleString('en-US');
+  const penthouse = document.getElementById('penthouse');
+  const vatNote = document.getElementById('vatNote');
+  const render = cfg => {
+    const on = cfg && cfg.visible === true && cfg.prices;
+    rows.forEach(row => {
+      const slot = row.querySelector('.price-slot');
+      const val = on && cfg.prices[row.dataset.price];
+      if (val) {
+        slot.innerHTML = '<b class="price-val" dir="ltr"></b><span class="vat">בתוספת מע״מ</span>';
+        slot.querySelector('b').textContent = fmt(val);
+      } else {
+        slot.innerHTML = '<a class="price-cta" href="#contact">צרו קשר לקבלת מחירים</a>';
+      }
+      row.classList.add('ready');
+    });
+    if (on && cfg.prices.penthouse) {
+      penthouse.textContent = '◆ פנטאוזים החל מ־' + fmt(cfg.prices.penthouse) + ' למ״ר';
+      penthouse.hidden = false; vatNote.hidden = false;
+    } else { penthouse.hidden = true; vatNote.hidden = true; }
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  };
+  fetch('/api/config', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : { visible: false })
+    .catch(() => ({ visible: false }))
+    .then(render);
+})();

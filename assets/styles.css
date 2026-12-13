@@ -610,3 +610,18 @@ ul,ol{list-style:none}
 .pillars{grid-template-columns:repeat(4,1fr)}
 @media (max-width:900px){ .pillars{grid-template-columns:repeat(2,1fr)} }
 .about-stats strong.stat-text{font-weight:500;color:var(--gold-deep)}
+
+/* ===== v6 ===== */
+.alts{grid-template-columns:repeat(2,1fr);max-width:880px;margin-inline:auto}
+@media (max-width:900px){.alts{grid-template-columns:1fr}}
+
+/* prices: hidden by default (skeleton) until /api/config answers */
+.price-slot{min-height:2.6rem;display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-top:4px}
+.price-skel{display:block;width:170px;height:1.7rem;border-radius:8px;background:linear-gradient(90deg,#efe8da 25%,#f8f4ec 50%,#efe8da 75%);background-size:200% 100%;animation:skel 1.4s linear infinite}
+@keyframes skel{to{background-position:-200% 0}}
+.info-row.price .price-val{display:inline-block;font-weight:700;font-size:clamp(1.6rem,2.8vw,2.2rem);color:var(--navy);text-align:right}
+.vat{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--navy);color:var(--gold2);font-size:.85rem;font-weight:500;letter-spacing:.01em}
+.price-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:12px;background:var(--gold-grad);color:var(--navy);font-weight:600;box-shadow:0 6px 20px rgba(212,175,55,.28)}
+.price-cta::after{content:"←";font-weight:400}
+.vat-note{text-align:center;margin-top:10px;color:var(--gold-deep);font-weight:500}
+.penthouse{margin-top:34px}
