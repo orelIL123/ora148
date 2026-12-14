@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>ORA148 · ניהול</title>
-<link rel="icon" href="assets/img/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0f2140;--navy2:#16294b;--gold:#d4af37;--gold2:#ecd48a;--cream:#f8f4ec}
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;font-family:'Heebo',system-ui,sans-serif;color:#fff;background:radial-gradient(120% 80% at 50% 0%,#1d3358 0%,#0f2140 55%,#08152a 100%);display:grid;place-items:center;padding:24px}
-.card{width:min(520px,100%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:34px 30px;backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.card{width:min(680px,100%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:34px 30px;backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);box-shadow:0 30px 80px rgba(0,0,0,.4)}
 .logo{display:block;height:34px;margin:0 auto 22px}
 h1{font-weight:300;font-size:1.7rem;text-align:center;margin:0 0 6px}
 .sub{text-align:center;color:rgba(255,255,255,.65);margin:0 0 26px;font-size:.95rem}
@@ -38,6 +39,22 @@ input:focus{outline:2px solid var(--gold);outline-offset:1px}
 .grid .full{grid-column:1/-1}
 .hint{font-size:.82rem;color:rgba(255,255,255,.5);margin:8px 0 0}
 [hidden]{display:none !important}
+.leads{margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.leads-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.leads-head h2{font-weight:400;font-size:1.3rem;margin:0}
+.leads-head .count{color:var(--gold2);font-size:.9rem}
+.mini{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:none;color:#fff;font:inherit;font-size:.88rem;cursor:pointer;text-decoration:none}
+.mini:hover{border-color:var(--gold);color:var(--gold2)}
+.mini.danger:hover{border-color:#ff9b8f;color:#ff9b8f}
+.lead-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;max-height:60vh;overflow:auto}
+.lead-item{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;background:rgba(8,18,36,.5);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px}
+.lead-item b{font-weight:500;font-size:1.05rem}
+.lead-item .meta{color:rgba(255,255,255,.6);font-size:.85rem}
+.lead-item a.tel{color:var(--gold2);text-decoration:none;font-weight:500}
+.lead-item .tag{display:inline-block;padding:2px 9px;border-radius:999px;background:rgba(212,175,55,.16);color:var(--gold2);font-size:.8rem;margin-inline-start:6px}
+.lead-item .tag.test{background:rgba(255,155,143,.18);color:#ff9b8f}
+.lead-item .acts{grid-row:1/span 3;grid-column:2;display:flex;flex-direction:column;gap:6px}
+.empty{color:rgba(255,255,255,.55);text-align:center;padding:18px 0}
 </style>
 </head>
 <body>
@@ -63,14 +80,23 @@ input:focus{outline:2px solid var(--gold);outline-offset:1px}
     </div>
 
     <div class="grid">
-      <div><label for="p-studio">Studio (€)</label><input id="p-studio" type="number" min="1" step="1" inputmode="numeric"></div>
-      <div><label for="p-one">One Bedroom · דרום (€)</label><input id="p-one" type="number" min="1" step="1" inputmode="numeric"></div>
-      <div><label for="p-two">Two Bedroom · דרום (€)</label><input id="p-two" type="number" min="1" step="1" inputmode="numeric"></div>
+      <div><label for="p-studio">סטודיו (€)</label><input id="p-studio" type="number" min="1" step="1" inputmode="numeric"></div>
+      <div><label for="p-one">דירת חדר שינה אחד · דרום (€)</label><input id="p-one" type="number" min="1" step="1" inputmode="numeric"></div>
+      <div><label for="p-two">דירת 2 חדרי שינה · דרום (€)</label><input id="p-two" type="number" min="1" step="1" inputmode="numeric"></div>
       <div><label for="p-penthouse">פנטהאוז, למ״ר (€)</label><input id="p-penthouse" type="number" min="1" step="1" inputmode="numeric"></div>
       <p class="hint full">המחירים באתר מוצגים "בתוספת מע״מ".</p>
     </div>
 
     <button class="btn" id="save" type="button">שמירה</button>
+
+    <section class="leads" aria-labelledby="leadsTitle">
+      <div class="leads-head">
+        <div><h2 id="leadsTitle">פניות מהאתר</h2><span class="count" id="leadCount"></span></div>
+        <div style="display:flex;gap:8px"><button class="mini" id="refreshLeads" type="button">רענון</button><button class="mini" id="csvLeads" type="button">ייצוא CSV</button></div>
+      </div>
+      <ul class="lead-list" id="leadList"><li class="empty">טוען…</li></ul>
+    </section>
+
     <button class="btn ghost" id="logout" type="button">התנתקות</button>
   </section>
 
@@ -81,9 +107,31 @@ const $ = id => document.getElementById(id);
 const msg = (t, c) => { $('msg').textContent = t || ''; $('msg').className = 'msg ' + (c || ''); };
 const api = (body) => fetch('/api/admin', body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), credentials: 'same-origin' } : { credentials: 'same-origin', cache: 'no-store' });
 const keys = ['studio', 'one', 'two', 'penthouse'];
+let leadsLoaded = false, leadsCache = [];
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtDate = iso => { try { return new Date(iso).toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem', dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return iso; } };
+function renderLeads(d) {
+  leadsCache = d.leads || [];
+  $('leadCount').textContent = d.total ? `${d.total} פניות` : '';
+  if (!leadsCache.length) { $('leadList').innerHTML = '<li class="empty">עדיין אין פניות</li>'; return; }
+  $('leadList').innerHTML = leadsCache.map(l => `<li class="lead-item">
+    <div><b>${esc(l.name)}</b>${l.test ? '<span class="tag test">בדיקה</span>' : ''}<span class="tag">${esc(l.budgetLabel || l.budget)}</span></div>
+    <div><a class="tel" dir="ltr" href="tel:${esc(String(l.phone).replace(/[^+\d]/g, ''))}">${esc(l.phone)}</a></div>
+    <div class="meta">${esc(fmtDate(l.created))} (שעון ישראל)</div>
+    <div class="acts"><a class="mini" target="_blank" rel="noopener" href="https://wa.me/${esc(String(l.phone).replace(/\D/g, '').replace(/^0/, '972'))}">WhatsApp</a><button class="mini danger" type="button" data-del="${esc(l.pathname)}">מחיקה</button></div>
+  </li>`).join('');
+}
+async function loadLeads() {
+  try {
+    const r = await api({ action: 'leads' });
+    if (!r.ok) { $('leadList').innerHTML = '<li class="empty">שגיאה בטעינת הפניות</li>'; return; }
+    renderLeads(await r.json());
+  } catch (e) { $('leadList').innerHTML = '<li class="empty">שגיאת רשת</li>'; }
+}
 function show(d) {
-  $('login').hidden = true; $('panel').hidden = false; $('sub').textContent = 'שליטה בהצגת המחירים';
+  $('login').hidden = true; $('panel').hidden = false; $('sub').textContent = 'מחירים ופניות';
   $('vis').checked = !!d.visible; paint();
+  if (!leadsLoaded) { leadsLoaded = true; loadLeads(); }
   keys.forEach(k => { $('p-' + k).value = (d.prices && d.prices[k]) || ''; });
 }
 function paint() { const on = $('vis').checked; $('status').textContent = on ? 'מוצגים באתר' : 'מוסתרים'; $('status').className = 'status ' + (on ? 'on' : 'off'); }
@@ -112,6 +160,19 @@ $('save').addEventListener('click', async () => {
   } catch (err) { msg('שגיאת רשת', 'err'); } finally { $('save').disabled = false; }
 });
 $('logout').addEventListener('click', async () => { await api({ action: 'logout' }); location.reload(); });
+$('refreshLeads').addEventListener('click', loadLeads);
+$('leadList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-del]'); if (!b) return;
+  if (!confirm('למחוק את הפנייה לצמיתות?')) return;
+  b.disabled = true;
+  const r = await api({ action: 'deleteLead', pathname: b.dataset.del });
+  if (r.ok) loadLeads(); else { b.disabled = false; msg('שגיאה במחיקה', 'err'); }
+});
+$('csvLeads').addEventListener('click', () => {
+  const rows = [['תאריך', 'שם', 'טלפון', 'תקציב']].concat(leadsCache.map(l => [fmtDate(l.created), l.name, l.phone, l.budgetLabel || l.budget]));
+  const csv = '\ufeff' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'ora148-leads.csv'; a.click();
+});
 init();
 </script>
 </body>

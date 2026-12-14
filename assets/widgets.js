@@ -9,8 +9,36 @@
 
   const widgets = document.getElementById('sideWidgets');
   const mapBtn = document.getElementById('mapBtn');
-  const modal = document.getElementById('mapModal');
-  if (!widgets || !mapBtn || !modal) return;
+  if (!widgets || !mapBtn) return;
+
+  /* v8: the modal is built here (not in the HTML) so crawlers don't see a second location block */
+  const MAP_LINK = 'https://www.google.com/maps/dir/?api=1&destination=34.980539,33.663973';
+  const WAZE_LINK = 'https://waze.com/ul?ll=34.980539,33.663973&navigate=yes';
+  const modal = document.createElement('div');
+  modal.className = 'map-modal'; modal.id = 'mapModal'; modal.setAttribute('aria-hidden', 'true');
+  modal.innerHTML = `
+  <div class="map-modal-backdrop" data-map-close></div>
+  <div class="map-modal-panel" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle" tabindex="-1">
+    <button type="button" class="map-modal-close" data-map-close aria-label="סגירת המפה">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="map-modal-head">
+      <p class="eyebrow light-eyebrow">מיקום הפרויקט</p>
+      <p class="map-modal-title" id="mapModalTitle">אורקליני, לרנקה – קפריסין</p>
+      <p class="map-modal-sub">על גבול הים · 15 דקות ממרכז לרנקה ומשדה התעופה</p>
+    </div>
+    <div class="map-modal-map" id="mapModalMap" dir="ltr">
+      <div class="map-modal-loading" aria-hidden="true"><span class="map-modal-spinner"></span></div>
+    </div>
+    <div class="map-modal-foot">
+      <p class="coords" dir="ltr"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>34.980539, 33.663973</p>
+      <div class="map-modal-btns">
+        <a class="btn btn-gold" href="${MAP_LINK}" target="_blank" rel="noopener">ניווט ב־Google Maps</a>
+        <a class="btn btn-waze" href="${WAZE_LINK}" target="_blank" rel="noopener">ניווט ב־Waze</a>
+      </div>
+    </div>
+  </div>`;
+  document.body.appendChild(modal);
   const panel = modal.querySelector('.map-modal-panel');
   const mapEl = document.getElementById('mapModalMap');
   const nav = document.getElementById('nav');

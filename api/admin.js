@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { readConfig, writeConfig } from '../lib/store.js';
+import { listLeads, deleteLead } from '../lib/leads.js';
 
 const COOKIE = 'ora148_admin';
 const TTL = 60 * 60 * 8; // 8h
@@ -91,6 +92,14 @@ export default async function handler(req, res) {
     await writeConfig(cfg);
     const out = await readConfig();
     return json(res, 200, { ok: true, visible: out.visible === true, prices: out.prices || {}, updated: out.updated });
+  }
+  if (body.action === 'leads') {
+    try { return json(res, 200, { ok: true, ...(await listLeads()) }); }
+    catch (e) { return json(res, 500, { error: 'leads' }); }
+  }
+  if (body.action === 'deleteLead') {
+    try { await deleteLead(body.pathname); return json(res, 200, { ok: true }); }
+    catch (e) { return json(res, 400, { error: 'delete' }); }
   }
   return json(res, 400, { error: 'action' });
 }
