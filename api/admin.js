@@ -45,7 +45,7 @@ export default async function handler(req, res) {
   const authed = validToken(getCookie(req, COOKIE));
 
   if (req.method === 'GET') {
-    if (!authed) return json(res, 401, { authed: false });
+    if (!authed) return json(res, 200, { authed: false }); // 200 so the login screen doesn't log a console error
     const cfg = await readConfig();
     return json(res, 200, { authed: true, visible: cfg.visible === true, prices: cfg.prices || {}, updated: cfg.updated });
   }
