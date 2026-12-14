@@ -5,7 +5,7 @@
   const LOCATION = [34.980539, 33.663973]; // lat, lng
   const LEAFLET_JS = 'assets/js/leaflet/leaflet.js';
   const LEAFLET_CSS = 'assets/js/leaflet/leaflet.css';
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = window.__oraReduceMotion === true || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const widgets = document.getElementById('sideWidgets');
   const mapBtn = document.getElementById('mapBtn');

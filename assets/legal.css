@@ -1,7 +1,7 @@
 :root{--navy:#0f2140;--gold:#d4af37;--gold2:#ecd48a;--gold-deep:#a87f10;--cream:#f8f4ec;--muted:#5e6b80;--ease:cubic-bezier(.22,1,.36,1);--gold-grad:linear-gradient(135deg,#f7e29b 0%,#e3be45 38%,#d4af37 62%,#c8a02c 100%)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Heebo',system-ui,sans-serif;color:#14233f;background:var(--cream);line-height:1.75;font-weight:300}
-a{color:var(--gold-deep)}
+a{color:#7d5e07}main a{text-decoration:underline}
 .skip{position:absolute;right:-9999px}.skip:focus{right:12px;top:12px;background:#fff;padding:8px 14px;border-radius:8px;z-index:9}
 .lg-head{background:var(--navy);padding:22px clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:16px}
 .lg-head img{height:30px;width:auto;display:block}
@@ -19,3 +19,36 @@ li{margin:4px 0}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 50px}
 footer a{margin:0 8px}
 :focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
+.a11y-widget{position:fixed;z-index:120;left:0;top:50%;margin-top:-25px}
+.a11y-btn{width:50px;height:50px;margin-left:10px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;background:#0f2140;border:2px solid #ecd48a;color:#f2d878;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.a11y-btn svg{width:34px;height:34px;display:block}
+.a11y-panel{position:fixed;left:10px;top:50%;transform:translate(-12px,-50%);width:min(330px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px;border-radius:20px;color:#fff;background:rgba(9,20,40,.97);border:1px solid rgba(236,212,138,.5);box-shadow:0 30px 70px rgba(0,0,0,.5);opacity:0;transition:opacity .25s,transform .3s}
+.a11y-panel[hidden]{display:none}.a11y-panel.open{opacity:1;transform:translate(0,-50%)}
+.a11y-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.a11y-head h2{font-size:1.3rem;font-weight:500;color:#f2d878;margin:0}
+.a11y-close{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.3);cursor:pointer}
+.a11y-close svg{width:18px;height:18px}
+.a11y-text-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);margin-bottom:10px}
+.a11y-steps{display:flex;align-items:center;gap:8px}
+.a11y-step{min-width:44px;height:44px;border-radius:12px;border:1px solid rgba(236,212,138,.6);background:rgba(8,18,36,.7);color:#f2d878;font:inherit;font-weight:600;cursor:pointer}
+.a11y-step:disabled{opacity:.4}
+.a11y-level{min-width:44px;text-align:center}
+.a11y-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.a11y-opt{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 10px;border-radius:12px;text-align:right;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:.92rem;cursor:pointer}
+.a11y-opt[aria-pressed="true"]{background:linear-gradient(135deg,#f7e29b,#d4af37);color:#0f2140;font-weight:600}
+.a11y-opt[aria-pressed="true"]::after{content:"✓";margin-inline-start:auto}
+.a11y-ico{width:22px;text-align:center;flex:none}
+.a11y-reset{border-style:dashed}
+.a11y-statement{display:block;text-align:center;margin-top:12px;color:#f2d878;text-decoration:underline;padding:6px}
+.sr-only{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+html.a11y-text-1{font-size:112.5%}html.a11y-text-2{font-size:125%}html.a11y-text-3{font-size:137.5%}
+html.a11y-contrast body,html.a11y-contrast main{background:#000 !important;color:#fff !important}
+html.a11y-contrast :is(h1,h2,p,li,b){color:#fff !important}html.a11y-contrast a{color:#ffe600 !important}
+html.a11y-mono body{filter:grayscale(1)}
+html.a11y-links a[href]{text-decoration:underline !important;background:rgba(255,230,0,.28) !important}
+html.a11y-font *{font-family:Arial,'Noto Sans Hebrew',sans-serif !important}
+html.a11y-spacing :is(p,li,a){line-height:1.9 !important;letter-spacing:.12em !important}
+html.a11y-motion *{animation:none !important;transition:none !important}
+@media (max-width:600px){.a11y-panel{top:auto;bottom:10px;transform:translateY(16px)}.a11y-panel.open{transform:none}}
+:focus-visible{outline:3px solid #b8860b;outline-offset:3px;border-radius:4px}
+.lg-head :focus-visible{outline-color:#f2d878}

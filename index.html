@@ -30,8 +30,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/hero-dusk.webp">
 <link rel="stylesheet" href="assets/styles.css">
+<!-- v9: accessibility preferences applied before first paint (no flash) -->
+<script>
+(function(){var d=document.documentElement,s={};try{s=JSON.parse(localStorage.getItem('ora148_a11y')||'{}')||{}}catch(e){}
+var sys=false;try{sys=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+var t=Math.max(0,Math.min(3,+s.text||0));if(t)d.classList.add('a11y-text-'+t);
+['contrast','mono','links','font','spacing','cursor'].forEach(function(k){if(s[k])d.classList.add('a11y-'+k)});
+if(s.motion===true||(s.motion!==false&&sys))d.classList.add('a11y-motion');
+window.__oraReduceMotion=d.classList.contains('a11y-motion');})();
+</script>
 </head>
 <body>
+<a class="skip-link" href="#main">דלג לתוכן</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="oraNavyMap" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.10 0.10 0.10 0 0.02  0.16 0.16 0.16 0 0.045  0.30 0.30 0.30 0 0.09  0 0 0 1 0"/></filter></svg>
 <div class="loader" id="loader"><img src="assets/img/logo-white.png" alt="לוגו ORA148"><span class="loader-line"></span></div>
 
@@ -56,11 +66,12 @@
 
   <div class="nav-side">
     <a href="#contact" class="btn btn-gold nav-cta pill">לתיאום שיחה</a>
-    <button class="burger glass pill" id="burger" aria-label="תפריט"><span></span><span></span></button>
+    <button class="burger glass pill" id="burger" aria-label="פתיחת תפריט הניווט" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
   </div>
 </header>
 
-<main id="top">
+<main id="main" tabindex="-1">
+<span id="top" class="top-anchor" aria-hidden="true"></span>
 <!-- ============ HERO ============ -->
 <section class="hero" id="hero">
   <div class="hero-media">
@@ -346,15 +357,15 @@
 <!-- ============ APARTMENTS ============ -->
 <section class="apts section cream" id="apartments">
   <div class="apts-hero"><img src="assets/img/kitchen.webp" alt="הדמיית מטבח ופינת אוכל בדירה בפרויקט" loading="lazy"><h2>סוגי הדירות</h2>
-    <div class="apt-tabs" role="tablist">
-      <button class="apt-tab active" data-apt="0">סטודיו</button>
-      <button class="apt-tab" data-apt="1">דירת חדר שינה</button>
-      <button class="apt-tab" data-apt="2">דירת 2 חדרי שינה</button>
+    <div class="apt-tabs" role="tablist" aria-label="סוגי הדירות">
+      <button class="apt-tab active" data-apt="0" role="tab" aria-selected="true" tabindex="0">סטודיו</button>
+      <button class="apt-tab" data-apt="1" role="tab" aria-selected="false" tabindex="-1">דירת חדר שינה</button>
+      <button class="apt-tab" data-apt="2" role="tab" aria-selected="false" tabindex="-1">דירת 2 חדרי שינה</button>
     </div>
   </div>
   <div class="container">
     <div class="apt-panels">
-      <div class="apt-panel active">
+      <div class="apt-panel active" role="tabpanel" tabindex="0">
         <div class="apt-plan"><img src="assets/img/plan-studio.webp" alt="תוכנית דירת סטודיו" loading="lazy"></div>
         <div class="apt-info">
           <h3>דירה 1</h3>
@@ -363,7 +374,7 @@
           <div class="info-row price" data-price="studio"><small>מחירי השקה</small><div class="price-slot" aria-live="polite"><span class="price-skel" aria-hidden="true"></span><span class="sr-only">המחיר נטען…</span><noscript><a class="price-cta" href="#contact">צרו קשר לקבלת מחירים</a></noscript></div></div>
         </div>
       </div>
-      <div class="apt-panel">
+      <div class="apt-panel" role="tabpanel" tabindex="0">
         <div class="apt-plan"><img src="assets/img/plan-1br.webp" alt="תוכנית דירת חדר שינה אחד" loading="lazy"></div>
         <div class="apt-info">
           <h3>דירה 2</h3>
@@ -372,7 +383,7 @@
           <div class="info-row price" data-price="one"><small>מחירי השקה</small><div class="price-slot" aria-live="polite"><span class="price-skel" aria-hidden="true"></span><span class="sr-only">המחיר נטען…</span><noscript><a class="price-cta" href="#contact">צרו קשר לקבלת מחירים</a></noscript></div></div>
         </div>
       </div>
-      <div class="apt-panel">
+      <div class="apt-panel" role="tabpanel" tabindex="0">
         <div class="apt-plan photo"><img src="assets/img/apt-2br-render.webp" alt="הדמיית חדר שינה בדירת 2 חדרי שינה" loading="lazy"><span class="plan-soon">הדמיית פנים · תוכנית מלאה תישלח בפנייה</span></div>
         <div class="apt-info">
           <h3>דירה 3</h3>
@@ -491,10 +502,10 @@
         <h3>השאירו פרטים</h3>
         <p class="lf-sub">נחזור אליכם בהקדם עם פרטים, מחירים ותוכניות</p>
         <div class="lf-grid">
-          <div class="lf-field"><label for="lf-name">שם מלא</label><input id="lf-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80"><small class="lf-err" id="lf-name-err"></small></div>
-          <div class="lf-field"><label for="lf-phone">טלפון</label><input id="lf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" dir="ltr" placeholder="050-000-0000"><small class="lf-err" id="lf-phone-err"></small></div>
+          <div class="lf-field"><label for="lf-name">שם מלא</label><input id="lf-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="lf-name-err"><small class="lf-err" id="lf-name-err"></small></div>
+          <div class="lf-field"><label for="lf-phone">טלפון</label><input id="lf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" dir="ltr" placeholder="050-000-0000" aria-describedby="lf-phone-err"><small class="lf-err" id="lf-phone-err"></small></div>
           <div class="lf-field"><label for="lf-budget">תקציב השקעה</label>
-            <select id="lf-budget" name="budget" required>
+            <select id="lf-budget" name="budget" required aria-describedby="lf-budget-err">
               <option value="">בחרו טווח</option>
               <option value="upto150">עד 150 אלף אירו</option>
               <option value="150-250">150 עד 250 אלף אירו</option>
@@ -505,7 +516,7 @@
         </div>
         <div class="lf-hp" aria-hidden="true"><label for="lf-website">אתר אינטרנט</label><input id="lf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <input type="hidden" name="t" id="lf-t" value="">
-        <label class="lf-consent"><input type="checkbox" name="consent" id="lf-consent" value="1" required> <span>אני מאשר/ת לצוות ORA148 ליצור איתי קשר בנוגע לפרויקט, בהתאם ל<a href="/privacy">מדיניות הפרטיות</a>.</span></label>
+        <label class="lf-consent"><input type="checkbox" name="consent" id="lf-consent" value="1" required aria-describedby="lf-consent-err"> <span>אני מאשר/ת לצוות ORA148 ליצור איתי קשר בנוגע לפרויקט, בהתאם ל<a href="/privacy">מדיניות הפרטיות</a>.</span></label>
         <small class="lf-err" id="lf-consent-err"></small>
         <button class="btn btn-gold lf-submit" type="submit">שליחת פרטים</button>
         <p class="lf-msg" id="lf-msg" role="status" aria-live="polite"></p>
@@ -535,7 +546,7 @@
 </footer>
 
 <!-- v7: floating side widgets -->
-<div class="side-widgets" id="sideWidgets" aria-label="קיצורי דרך">
+<div class="side-widgets" id="sideWidgets" role="complementary" aria-label="קיצורי דרך">
   <a class="sw-btn sw-wa" id="waBtn" href="https://wa.me/972546645819?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98%20ORA148" target="_blank" rel="noopener" aria-label="שלחו הודעת WhatsApp">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C8.86 3 3.02 8.83 3.02 16c0 2.3.6 4.54 1.75 6.52L3 29l6.66-1.74A13 13 0 0 0 16.04 29C23.22 29 29 23.17 29 16S23.22 3 16.04 3Zm0 23.8c-1.97 0-3.9-.53-5.58-1.53l-.4-.24-3.95 1.03 1.05-3.85-.26-.4a10.76 10.76 0 0 1-1.66-5.8c0-5.97 4.86-10.82 10.8-10.82 5.96 0 10.8 4.85 10.8 10.82s-4.84 10.79-10.8 10.79Zm5.93-8.08c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.73.16-.22.32-.84 1.06-1.03 1.27-.19.22-.38.24-.7.08-.32-.16-1.37-.5-2.6-1.6-.96-.86-1.61-1.92-1.8-2.24-.19-.32-.02-.5.14-.66.15-.14.33-.38.49-.57.16-.19.22-.32.33-.54.11-.22.05-.41-.03-.57-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.55-.73-.56h-.62c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.71s1.17 3.15 1.33 3.36c.16.22 2.3 3.5 5.56 4.91.78.34 1.38.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.79 2.19-1.54.27-.76.27-1.41.19-1.54-.08-.14-.3-.22-.62-.38Z"/></svg><span class="sw-label">WhatsApp</span>
   </a>
@@ -546,12 +557,46 @@
 
 <!-- map modal (#mapModal) is built by assets/widgets.js on first open, so the location block is not duplicated in the HTML -->
 
-<a href="#contact" class="float-cta" aria-label="צור קשר">צור קשר</a>
+<!-- v9: accessibility menu -->
+<div class="a11y-widget" id="a11yWidget">
+  <button type="button" class="a11y-btn" id="a11yBtn" aria-label="תפריט נגישות" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11yPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="currentColor"/><g fill="#0f2140"><circle cx="12" cy="5.6" r="2"/><path d="M5.2 8.3c2.2.8 4.4 1.2 6.8 1.2s4.6-.4 6.8-1.2c.5-.2 1 .1 1.1.6.2.5-.1 1-.6 1.2-1.3.5-2.6.8-4 1v2.7l1.3 4.6c.1.5-.2 1.1-.7 1.2-.5.1-1.1-.2-1.2-.7L13.5 15h-3l-1.2 4.3c-.1.5-.7.8-1.2.7-.5-.1-.8-.7-.7-1.2l1.3-4.6v-2.7c-1.4-.2-2.7-.5-4-1-.5-.2-.8-.7-.6-1.2.1-.5.6-.8 1.1-.6z"/></g></svg></button>
+  <div class="a11y-panel" id="a11yPanel" role="dialog" aria-modal="true" aria-labelledby="a11yTitle" hidden>
+    <div class="a11y-head">
+      <h2 id="a11yTitle">תפריט נגישות</h2>
+      <button type="button" class="a11y-close" id="a11yClose" aria-label="סגירת תפריט הנגישות">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="a11y-text-row" role="group" aria-label="גודל טקסט">
+      <span class="a11y-row-label">גודל טקסט</span>
+      <div class="a11y-steps">
+        <button type="button" class="a11y-step" id="a11yTextDown" aria-label="הקטנת טקסט">א−</button>
+        <output class="a11y-level" id="a11yTextLevel" aria-live="polite">רגיל</output>
+        <button type="button" class="a11y-step" id="a11yTextUp" aria-label="הגדלת טקסט">א+</button>
+      </div>
+    </div>
+    <div class="a11y-grid">
+      <button type="button" class="a11y-opt" data-a11y="contrast" aria-pressed="false"><span class="a11y-ico" aria-hidden="true">◐</span>ניגודיות גבוהה</button>
+      <button type="button" class="a11y-opt" data-a11y="mono" aria-pressed="false"><span class="a11y-ico" aria-hidden="true">◑</span>גווני אפור</button>
+      <button type="button" class="a11y-opt" data-a11y="links" aria-pressed="false"><span class="a11y-ico" aria-hidden="true">↗</span>הדגשת קישורים</button>
+      <button type="button" class="a11y-opt" data-a11y="font" aria-pressed="false"><span class="a11y-ico" aria-hidden="true">אב</span>גופן קריא</button>
+      <button type="button" class="a11y-opt" data-a11y="motion" aria-pressed="false"><span class="a11y-ico" aria-hidden="true">❚❚</span>עצירת אנימציות</button>
+      <button type="button" class="a11y-opt" data-a11y="cursor" aria-pressed="false"><span class="a11y-ico" aria-hidden="true">➤</span>סמן גדול</button>
+      <button type="button" class="a11y-opt" data-a11y="spacing" aria-pressed="false"><span class="a11y-ico" aria-hidden="true">↕</span>ריווח שורות ואותיות</button>
+      <button type="button" class="a11y-opt a11y-reset" id="a11yReset"><span class="a11y-ico" aria-hidden="true">↺</span>איפוס הגדרות</button>
+    </div>
+    <a class="a11y-statement" href="/accessibility">הצהרת נגישות</a>
+    <p class="sr-only" id="a11yLive" aria-live="polite"></p>
+  </div>
+</div>
+
+<nav aria-label="יצירת קשר מהירה"><a href="#contact" class="float-cta" aria-label="צור קשר">צור קשר</a></nav>
 
 <script src="assets/js/vendor.js"></script>
 <script src="assets/main.js"></script>
 <script src="assets/widgets.js"></script>
 <script src="assets/lead.js"></script>
 <script src="assets/consent.js"></script>
+<script src="assets/a11y.js"></script>
 </body>
 </html>

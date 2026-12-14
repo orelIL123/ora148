@@ -14,7 +14,7 @@ const SITE_VIDEOS = {
 /* poster images are taken from the existing <img> in each slot */
 
 document.documentElement.classList.add('js');
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = window.__oraReduceMotion === true || window.matchMedia('(prefers-reduced-motion: reduce)').matches; // v9: also 'stop animations' in the accessibility menu
 
 /* ---------- inject videos ---------- */
 document.querySelectorAll('[data-video-slot]').forEach(img => {
@@ -46,16 +46,27 @@ const onScroll = () => {
   floatCta.classList.toggle('show', y > window.innerHeight * 0.9 && y < document.body.scrollHeight - window.innerHeight * 1.6);
 };
 window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-document.getElementById('burger').addEventListener('click', () => nav.classList.toggle('open'));
-document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+const burger = document.getElementById('burger');
+burger.addEventListener('click', () => { const open = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', open ? 'סגירת תפריט הניווט' : 'פתיחת תפריט הניווט'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); burger.focus(); } });
+document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }));
 
 /* ---------- apartment tabs ---------- */
 const tabs = document.querySelectorAll('.apt-tab'), panels = document.querySelectorAll('.apt-panel');
-tabs.forEach(t => t.addEventListener('click', () => {
-  tabs.forEach(x => x.classList.remove('active')); panels.forEach(p => p.classList.remove('active'));
-  t.classList.add('active'); panels[+t.dataset.apt].classList.add('active');
+tabs.forEach((t, i) => t.addEventListener('click', () => {
+  tabs.forEach(x => { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); x.tabIndex = -1; }); panels.forEach(p => p.classList.remove('active'));
+  t.classList.add('active'); t.setAttribute('aria-selected', 'true'); t.tabIndex = 0; panels[+t.dataset.apt].classList.add('active');
   if (window.ScrollTrigger) ScrollTrigger.refresh();
 }));
+
+document.querySelector('.apt-tabs')?.addEventListener('keydown', e => {
+  const list = [...tabs], i = list.indexOf(document.activeElement); if (i < 0) return;
+  let n = null;
+  if (e.key === 'ArrowLeft') n = (i + 1) % list.length;           // RTL: left = next
+  else if (e.key === 'ArrowRight') n = (i - 1 + list.length) % list.length;
+  else if (e.key === 'Home') n = 0; else if (e.key === 'End') n = list.length - 1;
+  if (n !== null) { e.preventDefault(); list[n].click(); list[n].focus(); }
+});
 
 /* ---------- counters ---------- */
 function runCount(el) {
@@ -192,16 +203,18 @@ if (reduce || !window.gsap) {
   const sec = document.querySelector('.tour'); if (!sec) return;
   const video = sec.querySelector('.tour-video');
   const frame = sec.querySelector('.tour-frame');
+  if (reduce) { video.controls = true; video.setAttribute('aria-label', 'סרטון סיור בפרויקט ORA148 – להפעלה לחצו על כפתור הניגון'); }
   const glass = sec.querySelector('.tour-frame-glass');
 
   /* play only while in view (saves battery / data) */
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => entries.forEach(en => {
-      if (en.isIntersecting) { if (video.preload === 'none') video.preload = 'auto'; video.play().catch(() => {}); }
+      /* v9: no autoplay when animations are stopped (accessibility menu / reduced motion) */
+      if (en.isIntersecting && !reduce) { if (video.preload === 'none') video.preload = 'auto'; video.play().catch(() => {}); }
       else video.pause();
     }), { threshold: 0.2 });
     io.observe(frame);
-  } else { video.play().catch(() => {}); }
+  } else if (!reduce) { video.play().catch(() => {}); }
 
   if (reduce || !window.gsap) return;
   const mm = gsap.matchMedia();
