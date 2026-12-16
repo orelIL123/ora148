@@ -98,6 +98,13 @@ if (reduce || !window.gsap) {
     }));
   }
 
+  /* v11: desktop – show each slide image whole (object-fit: contain) over a blurred copy; skip the zoom/parallax that caused cropping */
+  const expDesk = window.matchMedia('(min-width: 901px)').matches;
+  document.querySelectorAll('.exp-media').forEach(m => {
+    const el = m.querySelector('img,video'); if (!el) return;
+    const src = el.getAttribute('src') || el.getAttribute('poster'); if (src) m.style.setProperty('--exp-bg', `url("${new URL(src, location.href).href}")`); // absolute: url() in a custom property resolves relative to the stylesheet
+  });
+
   /* ---------- PINNED EXPERIENCE ---------- */
   const slides = gsap.utils.toArray('.exp-slide');
   const dots = document.querySelectorAll('.exp-dots i');
@@ -123,15 +130,16 @@ if (reduce || !window.gsap) {
       onEnterBack: () => setActive(active < 0 ? 0 : active)
     }
   });
-  tl.to(media[0], { scale: 1, duration: 1 }, 0);
+  if (!expDesk) tl.to(media[0], { scale: 1, duration: 1 }, 0);
   slides.forEach((s, i) => {
     if (i === 0) return;
     const at = i;
     tl.to(caps[i - 1], { opacity: 0, y: -60, duration: .35 }, at - .05)
-      .to(media[i - 1], { yPercent: -12, duration: 1 }, at - .1)
+      .to(media[i - 1], { yPercent: expDesk ? 0 : -12, duration: 1 }, at - .1)
       .fromTo(s, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power2.inOut' }, at - .1)
-      .fromTo(media[i], { scale: 1.3 }, { scale: 1, duration: 1.2 }, at - .1)
-      .to(caps[i], { opacity: 1, y: 0, duration: .5, ease: 'power2.out' }, at + .45);
+      .add(() => {}, at)
+    if (!expDesk) tl.fromTo(media[i], { scale: 1.3 }, { scale: 1, duration: 1.2 }, at - .1);
+    tl      .to(caps[i], { opacity: 1, y: 0, duration: .5, ease: 'power2.out' }, at + .45);
   });
   tl.to({}, { duration: .4 });
   setActive(0);
@@ -198,42 +206,59 @@ if (reduce || !window.gsap) {
   setTimeout(spy, 600);
 })();
 
-/* ---------- v4: mid-page tour video (scroll-driven framed reveal) ---------- */
+/* ---------- v11: tour video teaser card + lightbox ---------- */
 (() => {
   const sec = document.querySelector('.tour'); if (!sec) return;
-  const video = sec.querySelector('.tour-video');
-  const frame = sec.querySelector('.tour-frame');
-  if (reduce) { video.controls = true; video.setAttribute('aria-label', 'סרטון סיור בפרויקט ORA148 – להפעלה לחצו על כפתור הניגון'); }
-  const glass = sec.querySelector('.tour-frame-glass');
+  const openBtn = sec.querySelector('#tourOpen');
+  const modal = document.getElementById('tourModal');
+  if (!openBtn || !modal) return;
+  const video = modal.querySelector('#tourModalVideo');
+  const closeBtn = modal.querySelector('#tourClose');
+  let lastFocus = null, hideTimer = null;
+  const focusables = () => [closeBtn, video].filter(Boolean);
 
-  /* play only while in view (saves battery / data) */
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => entries.forEach(en => {
-      /* v9: no autoplay when animations are stopped (accessibility menu / reduced motion) */
-      if (en.isIntersecting && !reduce) { if (video.preload === 'none') video.preload = 'auto'; video.play().catch(() => {}); }
-      else video.pause();
-    }), { threshold: 0.2 });
-    io.observe(frame);
-  } else if (!reduce) { video.play().catch(() => {}); }
+  function open() {
+    clearTimeout(hideTimer);
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    requestAnimationFrame(() => modal.classList.add('in'));
+    document.documentElement.classList.add('tour-modal-open');
+    openBtn.setAttribute('aria-expanded', 'true');
+
+    video.muted = false;
+    video.play().catch(() => {});
+    setTimeout(() => closeBtn.focus(), reduce ? 0 : 250);
+  }
+  function close() {
+    if (modal.hidden) return;
+    modal.classList.remove('in');
+    video.pause();
+    try { video.currentTime = 0; } catch {}
+    document.documentElement.classList.remove('tour-modal-open');
+    openBtn.setAttribute('aria-expanded', 'false');
+
+    hideTimer = setTimeout(() => { modal.hidden = true; }, reduce ? 0 : 300);
+    (lastFocus && lastFocus.focus ? lastFocus : openBtn).focus();
+  }
+  openBtn.setAttribute('aria-expanded', 'false');
+  openBtn.addEventListener('click', open);
+  modal.addEventListener('click', e => { if (e.target.closest('[data-tour-close]') || e.target.closest('#tourClose')) close(); });
+  document.addEventListener('keydown', e => {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'Tab') {
+      const f = focusables(); const i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      const n = e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i === f.length - 1 || i < 0 ? 0 : i + 1);
+      f[n].focus();
+    }
+  });
 
   if (reduce || !window.gsap) return;
-  const mm = gsap.matchMedia();
   gsap.fromTo(sec.querySelectorAll('.tour-text > *'), { opacity: 0, y: 50 }, { opacity: 1, y: 0, stagger: .1, duration: 1.1, ease: 'expo.out',
     scrollTrigger: { trigger: sec, start: 'top 70%' } });
-  mm.add('(min-width: 901px)', () => {
-    const t = gsap.timeline({
-      scrollTrigger: { trigger: sec, start: 'top top', end: '+=120%', pin: '.tour-pin', scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true }
-    });
-    t.fromTo(frame, { scale: 1, clipPath: 'inset(13% 11% 13% 11% round 36px)', borderRadius: '36px' },
-                    { scale: 1, clipPath: 'inset(0% 0% 0% 0% round 28px)', borderRadius: '28px', ease: 'power1.inOut', duration: .65 }, 0)
-     .fromTo(glass, { opacity: 0, y: 30 }, { opacity: 1, y: 0, ease: 'power2.out', duration: .3 }, .45)
-     .to({}, { duration: .3 });
-  });
-  mm.add('(max-width: 900px)', () => {
-    gsap.fromTo(frame, { scale: .8, clipPath: 'inset(10% 8% 10% 8% round 36px)' },
-      { scale: 1, clipPath: 'inset(0% 0% 0% 0% round 24px)', ease: 'none',
-        scrollTrigger: { trigger: frame, start: 'top 95%', end: 'center 55%', scrub: 0.6 } });
-  });
+  gsap.fromTo(openBtn, { opacity: 0, y: 40, scale: .96 }, { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: 'expo.out',
+    scrollTrigger: { trigger: openBtn, start: 'top 90%' } });
 })();
 
 /* ---------- v6: prices (shown/hidden from /admin; never in page source) ---------- */

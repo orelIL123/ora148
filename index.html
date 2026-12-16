@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ORA148 | הזדמנות נדל״ן יוקרתית בקפריסין · Boutique Investment Group</title>
-<meta name="description" content="ORA148 – פרויקט בוטיק יוקרתי על גבול הים באורקליני, 15 דקות ממרכז לרנקה ומשדה התעופה. דירות סטודיו, דירות חדר שינה ודירות 2 חדרי שינה, מסלול תשלומים מדורג ומגוון פתרונות מימון.">
+<meta name="description" content="ORA148 – פרויקט בוטיק יוקרתי על גבול הים באורקליני, 15 דקות ממרכז לרנקה ומשדה התעופה. דירות סטודיו, דירות 2 חדרים ודירות 3 חדרים, מסלול תשלומים מדורג ומגוון פתרונות מימון.">
 <link rel="canonical" href="https://ora148.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/hero-dusk.webp">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/styles.css?v=11">
 <!-- v9: accessibility preferences applied before first paint (no flash) -->
 <script>
 (function(){var d=document.documentElement,s={};try{s=JSON.parse(localStorage.getItem('ora148_a11y')||'{}')||{}}catch(e){}
@@ -167,7 +167,7 @@ window.__oraReduceMotion=d.classList.contains('a11y-motion');})();
       <!-- Each slide's media can be swapped to video via SITE_VIDEOS (see assets/main.js) -->
       <article class="exp-slide" data-index="0">
         <div class="exp-media"><img src="assets/img/pool-sunset.webp" alt="בריכה ואווירת ריזורט" data-video-slot="slide1"></div>
-        <div class="exp-caption"><span class="num">01</span><h3>אווירת ריזורט</h3><p>בריכה של 200 מ״ר</p></div>
+        <div class="exp-caption"><span class="num">01</span><h3>אווירת ריזורט</h3><p>בריכה של <bdi>200</bdi> מ״ר</p></div>
       </article>
       <article class="exp-slide" data-index="1">
         <div class="exp-media"><img src="assets/img/day-front2.webp" alt="מתחם בוטיק" data-video-slot="slide2"></div>
@@ -202,20 +202,21 @@ window.__oraReduceMotion=d.classList.contains('a11y-motion');})();
         <h2 class="h2 light"><span class="eyebrow light-eyebrow">וידאו</span>סיור בפרויקט –<br class="tour-br"> <span class="gold">צפו בחוויה מקרוב</span></h2>
         <p class="tour-lead">הצצה לדירות, למתקנים ולמתחם הבריכה בשקיעה</p>
         <ul class="tour-points glass">
-          <li><b>דירות מעוצבות</b><span>סטודיו, חדר שינה ו־2 חדרי שינה – כולן עם מרפסת</span></li>
+          <li><b>דירות מעוצבות</b><span>סטודיו, 2 חדרים ו־3 חדרים – כולן עם מרפסת</span></li>
           <li><b>מתקנים ברמת מלון בוטיק</b><span>לובי, בר, חדר כושר וחדר עסקים</span></li>
           <li><b>ניהול מקצועי מלא</b><span>חברת ניהול באחזקתנו מטפלת בנכס ובהשכרה</span></li>
         </ul>
         <a href="#contact" class="btn btn-gold">לפרטים ותיאום שיחה</a>
       </div>
       <div class="tour-video-wrap">
-        <div class="tour-frame">
-          <video class="tour-video" muted loop playsinline preload="none" poster="assets/img/tour-poster.webp" aria-label="סרטון סיור בפרויקט ORA148" title="סיור בפרויקט ORA148">
-            <source src="videos/ora148-tour-720.mp4" type="video/mp4">
-            הדפדפן שלכם אינו תומך בהצגת וידאו.
-          </video>
-          <div class="tour-frame-glass glass" aria-hidden="true"><img src="assets/img/logo-white.png" alt="לוגו ORA148"><span>סיור בפרויקט</span></div>
-        </div>
+        <!-- v11: compact poster card; opens the tour video in a lightbox on the same page -->
+        <button type="button" class="tour-card" id="tourOpen" aria-haspopup="dialog" aria-controls="tourModal" aria-label="צפו בסרטון – סיור בפרויקט ORA148">
+          <img src="assets/img/tour-poster.webp" alt="" loading="lazy" width="1080" height="1920">
+          <span class="tour-card-shade" aria-hidden="true"></span>
+          <span class="tour-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <span class="tour-card-label" aria-hidden="true"><img src="assets/img/logo-white.png" alt=""><span>צפו בסרטון</span></span>
+        </button>
+        <noscript><video class="tour-noscript" controls playsinline preload="none" poster="assets/img/tour-poster.webp" aria-label="סרטון סיור בפרויקט ORA148"><source src="videos/ora148-tour-720.mp4" type="video/mp4"></video></noscript>
       </div>
     </div>
   </div>
@@ -234,7 +235,7 @@ window.__oraReduceMotion=d.classList.contains('a11y-motion');})();
         <li><b>הקפדה על איכות</b><span>עמידה בתקן אירופאי מחמיר</span></li>
         <li><b>אווירת ריזורט אירופאי</b><span>חוויית מגורים יוקרתית ומושלמת</span></li>
         <li><b>מיקום סמוך לים</b><span>ממוקם בשכונת וילות על גבול הים</span></li>
-        <li><b>מתחם שחייה יוקרתי</b><span>בריכה של 200 מ״ר</span></li>
+        <li><b>מתחם שחייה יוקרתי</b><span>בריכה של <bdi>200</bdi> מ״ר</span></li>
         <li><b>קהל לקוחות פרימיום</b><span>חוויית מגורים אקסקלוסיבית</span></li>
       </ol>
     </div>
@@ -356,42 +357,37 @@ window.__oraReduceMotion=d.classList.contains('a11y-motion');})();
 
 <!-- ============ APARTMENTS ============ -->
 <section class="apts section cream" id="apartments">
-  <div class="apts-hero"><img src="assets/img/kitchen.webp" alt="הדמיית מטבח ופינת אוכל בדירה בפרויקט" loading="lazy"><h2>סוגי הדירות</h2>
-    <div class="apt-tabs" role="tablist" aria-label="סוגי הדירות">
-      <button class="apt-tab active" data-apt="0" role="tab" aria-selected="true" tabindex="0">סטודיו</button>
-      <button class="apt-tab" data-apt="1" role="tab" aria-selected="false" tabindex="-1">דירת חדר שינה</button>
-      <button class="apt-tab" data-apt="2" role="tab" aria-selected="false" tabindex="-1">דירת 2 חדרי שינה</button>
-    </div>
-  </div>
+  <div class="apts-hero apts-hero-v11"><img src="assets/img/kitchen.webp" alt="הדמיית מטבח ופינת אוכל בדירה בפרויקט" loading="lazy"><h2>סוגי הדירות</h2></div>
   <div class="container">
-    <div class="apt-panels">
-      <div class="apt-panel active" role="tabpanel" tabindex="0">
+    <!-- v11: all unit types shown together as cards (no hidden tabs) -->
+    <div class="apt-cards">
+      <article class="apt-card">
         <div class="apt-plan"><img src="assets/img/plan-studio.webp" alt="תוכנית דירת סטודיו" loading="lazy"></div>
         <div class="apt-info">
-          <h3>דירה 1</h3>
+          <h3>סטודיו</h3>
           <div class="info-row"><small>סוג הנכס</small><b>סטודיו</b></div>
-          <div class="info-row"><small>שטח</small><b>40 מ״ר + 10 מ״ר מרפסת</b></div>
+          <div class="info-row"><small>שטח</small><b class="apt-size"><bdi>40</bdi> מ״ר <span class="plus">+</span> <bdi>10</bdi> מ״ר מרפסת</b></div>
           <div class="info-row price" data-price="studio"><small>מחירי השקה</small><div class="price-slot" aria-live="polite"><span class="price-skel" aria-hidden="true"></span><span class="sr-only">המחיר נטען…</span><noscript><a class="price-cta" href="#contact">צרו קשר לקבלת מחירים</a></noscript></div></div>
         </div>
-      </div>
-      <div class="apt-panel" role="tabpanel" tabindex="0">
-        <div class="apt-plan"><img src="assets/img/plan-1br.webp" alt="תוכנית דירת חדר שינה אחד" loading="lazy"></div>
+      </article>
+      <article class="apt-card">
+        <div class="apt-plan"><img src="assets/img/plan-1br.webp" alt="תוכנית דירת 2 חדרים" loading="lazy"></div>
         <div class="apt-info">
-          <h3>דירה 2</h3>
-          <div class="info-row"><small>סוג הנכס</small><b>דירת חדר שינה אחד · דרום</b></div>
-          <div class="info-row"><small>שטח</small><b>50 מ״ר + 10 מ״ר מרפסת</b></div>
+          <h3>דירת 2 חדרים</h3>
+          <div class="info-row"><small>סוג הנכס</small><b>דירת 2 חדרים · דרום</b></div>
+          <div class="info-row"><small>שטח</small><b class="apt-size"><bdi>50</bdi> מ״ר <span class="plus">+</span> <bdi>10</bdi> מ״ר מרפסת</b></div>
           <div class="info-row price" data-price="one"><small>מחירי השקה</small><div class="price-slot" aria-live="polite"><span class="price-skel" aria-hidden="true"></span><span class="sr-only">המחיר נטען…</span><noscript><a class="price-cta" href="#contact">צרו קשר לקבלת מחירים</a></noscript></div></div>
         </div>
-      </div>
-      <div class="apt-panel" role="tabpanel" tabindex="0">
-        <div class="apt-plan photo"><img src="assets/img/apt-2br-render.webp" alt="הדמיית חדר שינה בדירת 2 חדרי שינה" loading="lazy"><span class="plan-soon">הדמיית פנים · תוכנית מלאה תישלח בפנייה</span></div>
+      </article>
+      <article class="apt-card">
+        <div class="apt-plan photo"><img src="assets/img/apt-2br-render.webp" alt="הדמיית חדר שינה בדירת 3 חדרים" loading="lazy"><span class="plan-soon">הדמיית פנים · תוכנית מלאה תישלח בפנייה</span></div>
         <div class="apt-info">
-          <h3>דירה 3</h3>
-          <div class="info-row"><small>סוג הנכס</small><b>דירת 2 חדרי שינה · דרום</b></div>
-          <div class="info-row"><small>שטח</small><b>75 מ״ר + 10 מ״ר מרפסת</b></div>
+          <h3>דירת 3 חדרים</h3>
+          <div class="info-row"><small>סוג הנכס</small><b>דירת 3 חדרים · דרום</b></div>
+          <div class="info-row"><small>שטח</small><b class="apt-size"><bdi>75</bdi> מ״ר <span class="plus">+</span> <bdi>10</bdi> מ״ר מרפסת</b></div>
           <div class="info-row price" data-price="two"><small>מחירי השקה</small><div class="price-slot" aria-live="polite"><span class="price-skel" aria-hidden="true"></span><span class="sr-only">המחיר נטען…</span><noscript><a class="price-cta" href="#contact">צרו קשר לקבלת מחירים</a></noscript></div></div>
         </div>
-      </div>
+      </article>
     </div>
     <p class="penthouse" id="penthouse" hidden></p>
     <p class="vat-note" id="vatNote" hidden>כל המחירים בתוספת מע״מ</p>
@@ -545,6 +541,19 @@ window.__oraReduceMotion=d.classList.contains('a11y-motion');})();
   <p class="copy">© ORA148 · Boutique Investment Group</p>
 </footer>
 
+
+<!-- v11: tour video lightbox -->
+<div class="tour-modal" id="tourModal" role="dialog" aria-modal="true" aria-label="סרטון סיור בפרויקט ORA148" hidden>
+  <div class="tour-modal-backdrop" data-tour-close></div>
+  <div class="tour-modal-box">
+    <button type="button" class="tour-modal-close" id="tourClose" aria-label="סגירת הסרטון"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <video class="tour-modal-video" id="tourModalVideo" controls playsinline preload="none" poster="assets/img/tour-poster.webp" aria-label="סרטון סיור בפרויקט ORA148">
+      <source src="videos/ora148-tour-720.mp4" type="video/mp4">
+      הדפדפן שלכם אינו תומך בהצגת וידאו.
+    </video>
+  </div>
+</div>
+
 <!-- v7: floating side widgets -->
 <div class="side-widgets" id="sideWidgets" role="complementary" aria-label="קיצורי דרך">
   <a class="sw-btn sw-wa" id="waBtn" href="https://wa.me/972546645819?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98%20ORA148" target="_blank" rel="noopener" aria-label="שלחו הודעת WhatsApp">
@@ -593,7 +602,7 @@ window.__oraReduceMotion=d.classList.contains('a11y-motion');})();
 <nav aria-label="יצירת קשר מהירה"><a href="#contact" class="float-cta" aria-label="צור קשר">צור קשר</a></nav>
 
 <script src="assets/js/vendor.js"></script>
-<script src="assets/main.js"></script>
+<script src="assets/main.js?v=11"></script>
 <script src="assets/widgets.js"></script>
 <script src="assets/lead.js"></script>
 <script src="assets/consent.js"></script>

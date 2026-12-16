@@ -930,3 +930,79 @@ html.a11y-contrast .a11y-btn svg circle[fill="currentColor"]{fill:#ffe600 !impor
   .exp-media > *{transform:none !important}
   .exp-progress,.exp-dots{display:none}
 }
+
+/* ===== v11: tour video – compact poster card + lightbox ===== */
+.tour-video-wrap{display:flex;justify-content:center;align-items:center}
+.tour-card{position:relative;display:block;padding:0;border:1px solid rgba(236,212,138,.4);border-radius:26px;overflow:hidden;cursor:pointer;
+  aspect-ratio:9/16;height:min(62svh,540px);max-width:100%;background:#0b1a33;color:#fff;font:inherit;
+  box-shadow:0 34px 80px rgba(0,0,0,.55),0 0 0 8px rgba(255,255,255,.04);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.tour-card:hover{transform:translateY(-4px);box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 8px rgba(236,212,138,.12)}
+.tour-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block;transition:transform 1.2s var(--ease)}
+.tour-card:hover>img{transform:scale(1.04)}
+.tour-card-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,18,36,.78) 0%,rgba(8,18,36,.12) 42%,rgba(8,18,36,.05) 100%)}
+.tour-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;display:grid;place-items:center;
+  background:var(--gold-grad);color:#0f2140;box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 0 10px rgba(236,212,138,.18);transition:transform .4s var(--ease)}
+.tour-play svg{width:36px;height:36px;margin-left:-3px}
+.tour-card:hover .tour-play{transform:translate(-50%,-50%) scale(1.08)}
+.tour-card-label{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 16px;border-radius:15px;background:rgba(8,18,36,.5);-webkit-backdrop-filter:blur(26px) saturate(140%);backdrop-filter:blur(26px) saturate(140%);
+  border:1px solid rgba(236,212,138,.3);font-size:.95rem;letter-spacing:.02em}
+.tour-card-label img{height:20px;width:auto}
+.tour-card-label span{color:#f2d878;font-weight:500}
+.tour-noscript{display:block;width:100%;max-width:320px;aspect-ratio:9/16;border-radius:24px}
+.tour-card:focus-visible{outline:3px solid #f2d878;outline-offset:4px}
+
+.tour-modal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;opacity:0;transition:opacity .3s var(--ease)}
+.tour-modal[hidden]{display:none}
+.tour-modal.in{opacity:1}
+.tour-modal-backdrop{position:absolute;inset:0;background:rgba(6,12,26,.72);-webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%)}
+.tour-modal-box{position:relative;z-index:1;display:flex;justify-content:center;transform:scale(.96);transition:transform .35s var(--ease)}
+.tour-modal.in .tour-modal-box{transform:none}
+.tour-modal-video{display:block;width:min(94vw,calc(88svh * 9 / 16));height:auto;max-height:88svh;aspect-ratio:9/16;object-fit:contain;
+  border-radius:22px;background:#000;border:1px solid rgba(236,212,138,.4);box-shadow:0 40px 100px rgba(0,0,0,.7)}
+.tour-modal-close{position:absolute;z-index:2;top:-14px;left:-14px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:linear-gradient(135deg,#f7e29b,#d4af37);color:#0f2140;border:2px solid rgba(255,255,255,.6);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.tour-modal-close svg{width:20px;height:20px}
+html.tour-modal-open,html.tour-modal-open body{overflow:hidden !important}
+@media (max-width:900px){
+  .tour-card{height:min(64svh,520px);border-radius:24px}
+  .tour-play{width:68px;height:68px}
+  .tour-modal{padding:14px}
+  .tour-modal-video{width:min(94vw,calc(86svh * 9 / 16));border-radius:18px}
+  .tour-modal-close{top:8px;left:8px;width:44px;height:44px}
+}
+html.a11y-contrast .tour-card{border-color:#ffe600}
+html.a11y-contrast .tour-play{background:#ffe600;color:#000}
+
+/* ===== v11: apartments – all unit types visible together as cards ===== */
+.apt-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);align-items:stretch}
+.apt-card{display:flex;flex-direction:column;background:rgba(255,255,255,.55);border:1px solid rgba(15,33,64,.07);border-radius:24px;padding:14px 14px 4px;
+  box-shadow:0 20px 50px rgba(15,33,64,.06);transition:translate .5s var(--ease),box-shadow .5s var(--ease)}
+.apt-card:hover{translate:0 -4px;box-shadow:0 28px 60px rgba(15,33,64,.1)}
+.apt-card .apt-plan{height:clamp(260px,24vw,340px);padding:18px;border-radius:18px}
+.apt-card .apt-plan img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain}
+.apt-card .apt-plan.photo{padding:0;aspect-ratio:auto}
+.apt-card .apt-plan.photo img{width:100%;height:100%;object-fit:cover;max-height:none}
+.apt-card .apt-info{padding:20px 6px 0;display:flex;flex-direction:column;flex:1}
+.apt-card .apt-info h3{font-size:clamp(1.7rem,2.3vw,2.3rem);margin-bottom:16px;text-align:center}
+.apt-card .info-row{padding:13px 18px;margin-bottom:10px}
+.apt-card .info-row b{font-size:1.1rem}
+.apt-card .info-row.price{margin-top:auto}
+.apt-size,.apt-size bdi{unicode-bidi:isolate}
+.apt-size .plus{unicode-bidi:isolate;display:inline-block;padding:0 .1em}
+@media (max-width:980px){
+  .apt-cards{grid-template-columns:1fr;gap:22px;max-width:560px;margin:0 auto}
+  .apt-card .apt-plan{height:clamp(240px,70vw,330px)}
+}
+html.a11y-contrast .apt-card{background:#000 !important;border-color:#ffe600 !important}
+.apts-hero-v11{height:clamp(240px,40vh,420px);margin-bottom:clamp(40px,5vw,70px)}
+.apt-cards + .penthouse{margin-top:40px}
+
+/* ===== v11: experience slider on desktop – full image visible over a blurred copy of itself ===== */
+@media (min-width: 901px) {
+  .exp-media{background:#0b1a33 center/cover no-repeat;background-image:var(--exp-bg,none);overflow:hidden}
+  .exp-media::before{content:"";position:absolute;inset:-8%;background:inherit;filter:blur(34px) saturate(115%) brightness(.7);transform:scale(1.1)}
+  .exp-media::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,rgba(8,18,36,0) 55%,rgba(8,18,36,.35) 100%)}
+  .exp-media img,.exp-media video{position:relative;z-index:1;object-fit:contain;object-position:center;transform:none}
+  .exp-slide::after{z-index:2}
+}
