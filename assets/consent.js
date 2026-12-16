@@ -4,7 +4,7 @@
    PIXEL_ID – Meta (Facebook) Pixel ID, e.g. '123456789012345'
    Scripts load ONLY after the visitor clicks "אישור" in the cookie banner. */
 const ORA_ANALYTICS = {
-  GA_ID: '',     // <-- Google Analytics 4 Measurement ID
+  GA_ID: 'G-66SBWWBCCD',     // <-- Google Analytics 4 Measurement ID
   PIXEL_ID: '',  // <-- Meta Pixel ID
 };
 
