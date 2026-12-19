@@ -9,9 +9,18 @@ const ORA_ANALYTICS = {
 };
 
 (() => {
-  const KEY = 'ora148_consent'; // 'all' | 'essential'
-  const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
-  const save = v => { try { localStorage.setItem(KEY, v); } catch {} };
+  const KEY = 'ora148_consent'; // v12: JSON {v:'all'|'essential', t: ISO timestamp}; legacy plain strings still read
+  const MAX_AGE = 365 * 24 * 3600 * 1000; // lawyer: choice kept up to 12 months
+  const parse = raw => {
+    if (!raw) return null;
+    let v = raw, t = null;
+    if (raw[0] === '{') { try { const o = JSON.parse(raw); v = o.v; t = Date.parse(o.t); } catch { return null; } }
+    if (v !== 'all' && v !== 'essential') return null;
+    if (t !== null && (!isFinite(t) || Date.now() - t > MAX_AGE)) return null; // expired -> ask again
+    return v;
+  };
+  const read = () => { try { return parse(localStorage.getItem(KEY)); } catch { return null; } };
+  const save = v => { try { localStorage.setItem(KEY, JSON.stringify({ v, t: new Date().toISOString() })); } catch {} };
   let loaded = false;
 
   function loadAnalytics() {
@@ -64,9 +73,25 @@ const ORA_ANALYTICS = {
     banner = document.createElement('div');
     banner.className = 'cookie-banner'; banner.setAttribute('role', 'dialog'); banner.setAttribute('aria-live', 'polite');
     banner.setAttribute('aria-label', 'הודעת עוגיות');
-    banner.innerHTML = '<p>אנחנו משתמשים בעוגיות חיוניות לתפעול האתר, ובאישורכם גם בעוגיות סטטיסטיקה ושיווק (Google Analytics, Meta) לשיפור השירות. ניתן לשנות את הבחירה בכל עת. <a href="/privacy">מדיניות פרטיות</a></p>' +
-      '<div class="cb-btns"><button type="button" class="btn btn-gold" data-c="all">אישור</button><button type="button" class="btn btn-ghost" data-c="essential">חיוניות בלבד</button></div>';
-    banner.addEventListener('click', e => { const c = e.target.closest('[data-c]'); if (c) choose(c.dataset.c); });
+    /* v12: lawyer's embed text 2.1–2.2 – three equally prominent buttons */
+    banner.innerHTML = '<p>האתר משתמש בעוגיות חיוניות לפעולתו. באישורך נשתמש גם בעוגיות מדידה ושיווק, לניתוח השימוש באתר ולהצגת פרסומים מותאמים. ניתן לשנות את הבחירה בכל עת בקישור הגדרות עוגיות שבתחתית האתר. פירוט ב<a href="/privacy">מדיניות הפרטיות</a>.</p>' +
+      '<div class="cb-btns"><button type="button" class="btn btn-gold" data-c="all">אישור הכול</button><button type="button" class="btn btn-gold" data-c="essential">חיוניות בלבד</button><button type="button" class="btn btn-gold" data-c="settings" aria-expanded="false" aria-controls="cbSettings">הגדרות</button></div>' +
+      '<div class="cb-settings" id="cbSettings" hidden><label class="cb-opt"><input type="checkbox" disabled checked> <span>עוגיות חיוניות (תמיד פעילות)</span></label>' +
+      '<label class="cb-opt"><input type="checkbox" id="cbAnalytics"> <span>עוגיות מדידה ושיווק (Google Analytics, Meta)</span></label>' +
+      '<button type="button" class="btn btn-gold" data-c="save">שמירת ההגדרות</button></div>';
+    banner.addEventListener('click', e => {
+      const c = e.target.closest('[data-c]'); if (!c) return;
+      const k = c.dataset.c;
+      if (k === 'settings') {
+        const panel = banner.querySelector('#cbSettings');
+        panel.hidden = !panel.hidden;
+        c.setAttribute('aria-expanded', String(!panel.hidden));
+        banner.querySelector('#cbAnalytics').checked = read() === 'all';
+        return;
+      }
+      if (k === 'save') return choose(banner.querySelector('#cbAnalytics').checked ? 'all' : 'essential');
+      choose(k);
+    });
     document.body.appendChild(banner);
     document.documentElement.classList.add('cookie-open');
     requestAnimationFrame(() => requestAnimationFrame(() => banner && banner.classList.add('in')));

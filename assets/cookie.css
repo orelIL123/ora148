@@ -11,3 +11,17 @@
 .cookie-banner .btn{padding:11px 20px;font-size:.92rem}
 html.cookie-open .side-widgets,html.cookie-open .float-cta{opacity:0;pointer-events:none}
 @media (max-width:600px){.cookie-banner .cb-btns{width:100%}.cookie-banner .btn{flex:1}}
+
+/* ===== v12: lawyer's embed texts – cookie settings, form notices, footer clarification ===== */
+.cookie-banner .cb-settings{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding-top:12px;border-top:1px solid rgba(236,212,138,.25)}
+.cookie-banner .cb-settings[hidden]{display:none}
+.cookie-banner .cb-opt{display:flex;align-items:center;gap:8px;font-size:.9rem;color:rgba(255,255,255,.88);cursor:pointer}
+.cookie-banner .cb-opt input{width:18px;height:18px;accent-color:var(--gold)}
+.cookie-banner .cb-btns .btn{min-width:120px}
+.lf-opt{font-weight:400;opacity:.8}
+.lf-notice{margin-top:12px;font-size:.8rem;line-height:1.55;color:rgba(255,255,255,.68)}
+.lf-notice a{color:var(--gold2);text-decoration:underline}
+.lf-marketing{margin-top:10px}
+.footer .legal-note{max-width:900px;margin:4px auto 0;line-height:1.6}
+@media (max-width:600px){.cookie-banner .cb-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cookie-banner .cb-btns .btn{min-width:0;padding:11px 6px;font-size:.86rem}}
+footer .legal-note{max-width:900px;margin:14px auto 0;line-height:1.6;font-size:.82rem}

@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/hero-dusk.webp">
-<link rel="stylesheet" href="assets/styles.css?v=11">
+<link rel="stylesheet" href="assets/styles.css?v=12">
 <!-- v9: accessibility preferences applied before first paint (no flash) -->
 <script>
 (function(){var d=document.documentElement,s={};try{s=JSON.parse(localStorage.getItem('ora148_a11y')||'{}')||{}}catch(e){}
@@ -500,8 +500,8 @@ window.__oraReduceMotion=d.classList.contains('a11y-motion');})();
         <div class="lf-grid">
           <div class="lf-field"><label for="lf-name">שם מלא</label><input id="lf-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="lf-name-err"><small class="lf-err" id="lf-name-err"></small></div>
           <div class="lf-field"><label for="lf-phone">טלפון</label><input id="lf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" dir="ltr" placeholder="050-000-0000" aria-describedby="lf-phone-err"><small class="lf-err" id="lf-phone-err"></small></div>
-          <div class="lf-field"><label for="lf-budget">תקציב השקעה</label>
-            <select id="lf-budget" name="budget" required aria-describedby="lf-budget-err">
+          <div class="lf-field"><label for="lf-budget">תקציב השקעה <small class="lf-opt">(לא חובה)</small></label>
+            <select id="lf-budget" name="budget" aria-describedby="lf-budget-err">
               <option value="">בחרו טווח</option>
               <option value="upto150">עד 150 אלף אירו</option>
               <option value="150-250">150 עד 250 אלף אירו</option>
@@ -512,8 +512,11 @@ window.__oraReduceMotion=d.classList.contains('a11y-motion');})();
         </div>
         <div class="lf-hp" aria-hidden="true"><label for="lf-website">אתר אינטרנט</label><input id="lf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <input type="hidden" name="t" id="lf-t" value="">
-        <label class="lf-consent"><input type="checkbox" name="consent" id="lf-consent" value="1" required aria-describedby="lf-consent-err"> <span>אני מאשר/ת לצוות ORA148 ליצור איתי קשר בנוגע לפרויקט, בהתאם ל<a href="/privacy">מדיניות הפרטיות</a>.</span></label>
+        <label class="lf-consent"><input type="checkbox" name="consent" id="lf-consent" value="1" required aria-describedby="lf-consent-err"> <span>אני מאשר/ת שצוות ORA148 יחזור אליי בעניין הפרויקט, בהתאם ל<a href="/privacy">מדיניות הפרטיות</a>.</span></label>
         <small class="lf-err" id="lf-consent-err"></small>
+        <!-- v12: lawyer's embed text – separate, optional marketing consent -->
+        <label class="lf-consent lf-marketing"><input type="checkbox" name="marketing" id="lf-marketing" value="1"> <span>אני מאשר/ת לקבל עדכונים ודברי פרסומת על הפרויקט ועל פרויקטים נוספים בדוא״ל, במסרון ובווטסאפ. ניתן לבטל את ההסכמה בכל עת.</span></label>
+        <p class="lf-notice">הפרטים נמסרים לצוות ORA148 כדי שנציג יחזור אליך עם מידע על הפרויקט. אינך חייב למסור את הפרטים, אך בלי פרטי הקשר לא נוכל לחזור אליך. ציון התקציב נתון לבחירתך. הפרטים יימסרו לספקי השירות של החברה, לצוות הפרויקט ולמוכר הדירות לצורך זה בלבד. עומדות לך זכות לעיין במידע ולבקש את תיקונו. פירוט מלא ב<a href="/privacy">מדיניות הפרטיות</a>.</p>
         <button class="btn btn-gold lf-submit" type="submit">שליחת פרטים</button>
         <p class="lf-msg" id="lf-msg" role="status" aria-live="polite"></p>
       </form>
@@ -536,7 +539,9 @@ window.__oraReduceMotion=d.classList.contains('a11y-motion');})();
 
 <footer class="footer">
   <p>מקורות נתונים: Global Property Guide 2025 · KPMG/RICS Cyprus 2025Q4 · PwC Cyprus 2025 · הבנק המרכזי של קפריסין (CBC) · CYSTAT 2025</p>
-  <p>*פתרונות המימון בכפוף לאישור הבנק ולתנאי המסלול. הדמיות ותוכניות להמחשה בלבד. המידע באתר אינו מהווה ייעוץ השקעות.</p>
+  <p>*פתרונות המימון בכפוף לאישור הבנק ולתנאי המסלול.</p>
+  <!-- v12: lawyer's footer clarification -->
+  <p class="legal-note">האתר מציג מידע שיווקי בלבד ואינו אתר מכירות. הפרויקט מצוי בקפריסין. ההדמיות, התוכניות והנתונים להמחשה בלבד ואינם מחייבים. נתוני התשואה הם הערכה בלבד ואינם הבטחה. המידע אינו ייעוץ השקעות, מס או משפט. רק מסמכי ההתקשרות החתומים מחייבים.</p>
   <nav class="legal-links" aria-label="מידע משפטי"><a href="/accessibility">הצהרת נגישות</a><a href="/privacy">מדיניות פרטיות</a><button type="button" class="link-btn" data-cookie-settings>הגדרות עוגיות</button></nav>
   <p class="copy">© ORA148 · Boutique Investment Group</p>
 </footer>
@@ -602,10 +607,10 @@ window.__oraReduceMotion=d.classList.contains('a11y-motion');})();
 <nav aria-label="יצירת קשר מהירה"><a href="#contact" class="float-cta" aria-label="צור קשר">צור קשר</a></nav>
 
 <script src="assets/js/vendor.js"></script>
-<script src="assets/main.js?v=11"></script>
+<script src="assets/main.js?v=12"></script>
 <script src="assets/widgets.js"></script>
-<script src="assets/lead.js"></script>
-<script src="assets/consent.js"></script>
+<script src="assets/lead.js?v=12"></script>
+<script src="assets/consent.js?v=12"></script>
 <script src="assets/a11y.js"></script>
 </body>
 </html>

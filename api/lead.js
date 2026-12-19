@@ -47,13 +47,14 @@ export default async function handler(req, res) {
   const errors = {};
   if (name.length < 2 || /https?:|www\./i.test(name)) errors.name = 'name';
   if (!/^\+?\d{9,15}$/.test(phone)) errors.phone = 'phone';
-  if (!Object.prototype.hasOwnProperty.call(BUDGETS, budget)) errors.budget = 'budget';
+  if (budget && !Object.prototype.hasOwnProperty.call(BUDGETS, budget)) errors.budget = 'budget'; // v12: budget optional
   if (!consent) errors.consent = 'consent';
   if (Object.keys(errors).length) return reply(req, res, 400, { ok: false, error: 'invalid', fields: errors }, isForm);
 
   try {
     await saveLead({
-      name, phone: phoneRaw, budget, budgetLabel: BUDGETS[budget],
+      name, phone: phoneRaw, budget, budgetLabel: budget ? BUDGETS[budget] : 'לא צוין',
+      marketing: body.marketing === true || body.marketing === '1' || body.marketing === 'on', // v12: optional marketing consent
       test: body.test === true || body.test === '1',
       source: clean(body.source).slice(0, 60) || 'website',
       ua: clean(req.headers['user-agent']).slice(0, 160),

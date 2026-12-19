@@ -21,7 +21,7 @@
     const phone = f('phone').value.replace(/[\s\-().]/g, '');
     if (name.length < 2) errs.name = 'נא להזין שם מלא';
     if (!/^\+?\d{9,15}$/.test(phone)) errs.phone = 'נא להזין מספר טלפון תקין';
-    if (!f('budget').value) errs.budget = 'נא לבחור טווח תקציב';
+    // v12: budget is optional (lawyer's embed text 1.3)
     if (!f('consent').checked) errs.consent = 'נדרש אישור ליצירת קשר';
     ['name', 'phone', 'budget', 'consent'].forEach(k => setErr(k, errs[k]));
     return errs;
@@ -47,7 +47,7 @@
     f('t').value = String(Date.now() - shownAt);
     const payload = {
       name: f('name').value.trim(), phone: f('phone').value.trim(), budget: f('budget').value,
-      consent: f('consent').checked, website: f('website').value, t: Date.now() - shownAt,
+      consent: f('consent').checked, marketing: !!(f('marketing') && f('marketing').checked), website: f('website').value, t: Date.now() - shownAt,
       source: 'website-contact',
     };
     if (qs.get('leadtest') === '1') payload.test = true; // QA marker
