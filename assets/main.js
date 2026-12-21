@@ -1,7 +1,7 @@
 /* =========================================================
    VIDEO CONFIG — the ONE place to swap videos in.
    Put files in /videos/ and set the path (or null to keep the image).
-   Slots: hero (top background), slide1..slide5 (pinned "experience" section)
+   Slots: hero (top background), slide1..slide5 (the 5 "experience" cards)
    ========================================================= */
 const SITE_VIDEOS = {
   hero:   null,
@@ -98,51 +98,13 @@ if (reduce || !window.gsap) {
     }));
   }
 
-  /* v11: desktop – show each slide image whole (object-fit: contain) over a blurred copy; skip the zoom/parallax that caused cropping */
-  const expDesk = window.matchMedia('(min-width: 901px)').matches;
-  document.querySelectorAll('.exp-media').forEach(m => {
-    const el = m.querySelector('img,video'); if (!el) return;
-    const src = el.getAttribute('src') || el.getAttribute('poster'); if (src) m.style.setProperty('--exp-bg', `url("${new URL(src, location.href).href}")`); // absolute: url() in a custom property resolves relative to the stylesheet
-  });
-
-  /* ---------- PINNED EXPERIENCE ---------- */
-  const slides = gsap.utils.toArray('.exp-slide');
-  const dots = document.querySelectorAll('.exp-dots i');
-  const media = slides.map(s => s.querySelector('.exp-media > *'));
-  const caps = slides.map(s => s.querySelector('.exp-caption'));
-  let active = -1;
-  const setActive = i => {
-    if (i === active) return; active = i;
-    dots.forEach((d, k) => d.classList.toggle('on', k === i));
-    media.forEach((m, k) => { if (m.tagName === 'VIDEO') { k === i ? m.play().catch(() => {}) : m.pause(); } });
-  };
-  gsap.set(caps.slice(1), { opacity: 0, y: 60 });
-  const tl = gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: {
-      trigger: '.experience', start: 'top top', end: () => '+=' + (slides.length * window.innerHeight * 0.9),
-      pin: '.exp-pin', scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true,
-      onUpdate: self => {
-        document.querySelector('.exp-bar').style.height = (self.progress * 100) + '%';
-        setActive(Math.min(slides.length - 1, Math.round(self.progress * (slides.length - 1))));
-      },
-      onEnter: () => setActive(0), onLeave: () => media.forEach(m => m.tagName === 'VIDEO' && m.pause()),
-      onEnterBack: () => setActive(active < 0 ? 0 : active)
-    }
-  });
-  if (!expDesk) tl.to(media[0], { scale: 1, duration: 1 }, 0);
-  slides.forEach((s, i) => {
-    if (i === 0) return;
-    const at = i;
-    tl.to(caps[i - 1], { opacity: 0, y: -60, duration: .35 }, at - .05)
-      .to(media[i - 1], { yPercent: expDesk ? 0 : -12, duration: 1 }, at - .1)
-      .fromTo(s, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power2.inOut' }, at - .1)
-      .add(() => {}, at)
-    if (!expDesk) tl.fromTo(media[i], { scale: 1.3 }, { scale: 1, duration: 1.2 }, at - .1);
-    tl      .to(caps[i], { opacity: 1, y: 0, duration: .5, ease: 'power2.out' }, at + .45);
-  });
-  tl.to({}, { duration: .4 });
-  setActive(0);
+  /* v13: the pinned, scroll-driven experience slider was removed; the 5 items are static cards.
+     Optional slide videos (SITE_VIDEOS.slide1..5) play muted while their card is on screen. */
+  const cardVideos = document.querySelectorAll('.exp-card .exp-media video');
+  if (cardVideos.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting && !reduce ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: .35 });
+    cardVideos.forEach(v => io.observe(v));
+  }
 
   /* hero intro */
   const heroIn = () => {
@@ -159,7 +121,7 @@ if (reduce || !window.gsap) {
     gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
   });
   /* staggered grids */
-  ['.why-grid', '.pillars', '.oro-points', '.feature-list', '.steps', '.orbit-list'].forEach(sel => {
+  ['.exp-grid', '.why-grid', '.pillars', '.oro-points', '.feature-list', '.steps', '.orbit-list'].forEach(sel => {
     document.querySelectorAll(sel).forEach(g => {
       gsap.from(g.children, { opacity: 0, y: 40, duration: 1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: g, start: 'top 85%' } });
     });

@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/hero-dusk.webp">
-<link rel="stylesheet" href="assets/styles.css?v=12">
+<link rel="stylesheet" href="assets/styles.css?v=13">
 <!-- v9: accessibility preferences applied before first paint (no flash) -->
 <script>
 (function(){var d=document.documentElement,s={};try{s=JSON.parse(localStorage.getItem('ora148_a11y')||'{}')||{}}catch(e){}
@@ -156,39 +156,36 @@ window.__oraReduceMotion=d.classList.contains('a11y-motion');})();
   </div>
 </section>
 
-<!-- ============ PINNED EXPERIENCE (scroll-driven slides) ============ -->
-<section class="experience" id="experience">
-  <div class="exp-pin">
+<!-- ============ EXPERIENCE (v13: 5 static luxury cards, no scroll-pinned slider) ============ -->
+<section class="experience exp-cards-sec" id="experience">
+  <div class="container">
     <div class="exp-head">
-      <p class="eyebrow light-eyebrow">החוויה בפרויקט</p>
+      <p class="eyebrow light-eyebrow center">החוויה בפרויקט</p>
       <h2 class="h2 light">נסו לדמיין את עצמכם בפרויקט – <span class="gold">כל יום הוא חוויה אחרת</span></h2>
     </div>
-    <div class="exp-slides">
-      <!-- Each slide's media can be swapped to video via SITE_VIDEOS (see assets/main.js) -->
-      <article class="exp-slide" data-index="0">
-        <div class="exp-media"><img src="assets/img/pool-sunset.webp" alt="בריכה ואווירת ריזורט" data-video-slot="slide1"></div>
+    <div class="exp-grid">
+      <article class="exp-card" data-index="0">
+        <div class="exp-media"><img src="assets/img/pool-sunset.webp" alt="בריכה ואווירת ריזורט" data-video-slot="slide1" decoding="async"></div>
         <div class="exp-caption"><span class="num">01</span><h3>אווירת ריזורט</h3><p>בריכה של <bdi>200</bdi> מ״ר</p></div>
       </article>
-      <article class="exp-slide" data-index="1">
-        <div class="exp-media"><img src="assets/img/day-front2.webp" alt="מתחם בוטיק" data-video-slot="slide2"></div>
+      <article class="exp-card" data-index="1">
+        <div class="exp-media"><img src="assets/img/day-front2.webp" alt="מתחם בוטיק" data-video-slot="slide2" loading="lazy" decoding="async"></div>
         <div class="exp-caption"><span class="num">02</span><h3>מתחם בוטיק</h3><p>בניינים נמוכים – 3 קומות בלבד, אדריכלות עכשווית ומתקדמת</p></div>
       </article>
-      <article class="exp-slide" data-index="2">
-        <div class="exp-media"><img src="assets/img/bar.webp" alt="לובי ובר יוקרתי" data-video-slot="slide3"></div>
+      <article class="exp-card" data-index="2">
+        <div class="exp-media"><img src="assets/img/bar.webp" alt="לובי ובר יוקרתי" data-video-slot="slide3" loading="lazy" decoding="async"></div>
         <div class="exp-caption"><span class="num">03</span><h3>לובי ובר יוקרתי</h3><p>מתקנים מפוארים: חדר עסקים, מתחם כושר, בר וג׳קוזי</p></div>
       </article>
-      <article class="exp-slide" data-index="3">
-        <div class="exp-media"><img src="assets/img/exp-slide-04.webp" alt="בריכה ומתחם הקבנות בשקיעה" data-video-slot="slide4"></div>
+      <article class="exp-card" data-index="3">
+        <div class="exp-media"><img src="assets/img/exp-slide-04.webp" alt="בריכה ומתחם הקבנות בשקיעה" data-video-slot="slide4" loading="lazy" decoding="async"></div>
         <div class="exp-caption"><span class="num">04</span><h3>חוויית יוקרה יוצאת דופן</h3><p>שני ג׳קוזי, בר מפנק, חדר כושר וחדרי ישיבות סביב מתחם הבריכה</p></div>
       </article>
       <!-- SLIDE 05 IMAGE: replace the file assets/img/exp-slide-05.webp (temporary placeholder until the final image arrives) -->
-      <article class="exp-slide" data-index="4">
-        <div class="exp-media"><img src="assets/img/exp-slide-05.webp" alt="ליד הים" data-video-slot="slide5"></div>
+      <article class="exp-card" data-index="4">
+        <div class="exp-media"><img src="assets/img/exp-slide-05.webp" alt="ליד הים" data-video-slot="slide5" loading="lazy" decoding="async"></div>
         <div class="exp-caption"><span class="num">05</span><h3>ליד הים</h3><p>ממוקם בשכונת וילות על גבול הים באורקליני</p></div>
       </article>
     </div>
-    <div class="exp-progress"><span class="exp-bar"></span></div>
-    <div class="exp-dots"><i></i><i></i><i></i><i></i><i></i></div>
   </div>
 </section>
 
@@ -607,10 +604,10 @@ window.__oraReduceMotion=d.classList.contains('a11y-motion');})();
 <nav aria-label="יצירת קשר מהירה"><a href="#contact" class="float-cta" aria-label="צור קשר">צור קשר</a></nav>
 
 <script src="assets/js/vendor.js"></script>
-<script src="assets/main.js?v=12"></script>
+<script src="assets/main.js?v=13"></script>
 <script src="assets/widgets.js"></script>
-<script src="assets/lead.js?v=12"></script>
-<script src="assets/consent.js?v=12"></script>
+<script src="assets/lead.js?v=13"></script>
+<script src="assets/consent.js?v=13"></script>
 <script src="assets/a11y.js"></script>
 </body>
 </html>

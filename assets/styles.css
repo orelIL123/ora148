@@ -1019,3 +1019,41 @@ html.a11y-contrast .apt-card{background:#000 !important;border-color:#ffe600 !im
 .lf-marketing{margin-top:10px}
 .footer .legal-note{max-width:900px;margin:4px auto 0;line-height:1.6}
 @media (max-width:600px){.cookie-banner .cb-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cookie-banner .cb-btns .btn{min-width:0;padding:11px 6px;font-size:.86rem}}
+
+/* ===== v13: experience – 5 static luxury cards instead of the pinned scroll slider ===== */
+.experience.exp-cards-sec{padding:clamp(80px,10vw,140px) 0;overflow:hidden}
+.exp-cards-sec .exp-head{position:static;max-width:820px;margin:0 auto clamp(36px,5vw,64px);text-align:center;pointer-events:auto}
+.exp-cards-sec .exp-head .eyebrow{justify-content:center}
+.exp-cards-sec .exp-head .h2{font-size:clamp(1.8rem,3.4vw,3rem);font-weight:300;line-height:1.2;text-shadow:none}
+.exp-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,2vw,26px)}
+.exp-card{position:relative;display:flex;flex-direction:column;grid-column:span 2;border-radius:22px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.035));
+  border:1px solid rgba(236,212,138,.22);box-shadow:0 24px 60px rgba(3,9,20,.35);
+  transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .5s,box-shadow .5s}
+.exp-card:nth-child(-n+2){grid-column:span 3}
+.exp-card:hover{transform:translateY(-6px);border-color:rgba(236,212,138,.55);box-shadow:0 30px 70px rgba(3,9,20,.5)}
+.exp-card .exp-media{position:relative;inset:auto;aspect-ratio:2/1;overflow:hidden;background:#0b1a33}
+.exp-card .exp-media img,.exp-card .exp-media video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform:none;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.exp-card:hover .exp-media img,.exp-card:hover .exp-media video{transform:scale(1.04)}
+.exp-card .exp-caption{position:relative;z-index:1;inset:auto;bottom:auto;right:auto;flex:1;max-width:none;margin:0;padding:22px 26px 26px;
+  border-radius:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-top:1px solid rgba(236,212,138,.28);box-shadow:none}
+.exp-card .exp-caption::before{content:"";position:absolute;top:-1px;right:26px;width:56px;height:2px;background:var(--gold-grad)}
+.exp-card .exp-caption .num{font-size:1.05rem;margin-bottom:6px}
+.exp-card .exp-caption h3{font-size:clamp(1.45rem,2.1vw,2rem);font-weight:300;line-height:1.15;color:#fff}
+.exp-card:nth-child(-n+2) .exp-caption h3{font-size:clamp(1.6rem,2.5vw,2.4rem)}
+.exp-card .exp-caption p{margin-top:10px;font-size:clamp(.98rem,1.15vw,1.1rem);line-height:1.6;color:rgba(255,255,255,.86)}
+@media (max-width:1000px){
+  .exp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .exp-card,.exp-card:nth-child(-n+2){grid-column:auto}
+  .exp-card:last-child{grid-column:1 / -1;width:calc(50% - clamp(16px,2vw,26px)/2);justify-self:center}
+}
+@media (max-width:680px){
+  .exp-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .exp-card:last-child{width:auto}
+  .exp-card{border-radius:18px}
+  .exp-card .exp-caption{padding:18px 20px 22px}
+  .exp-card .exp-caption::before{right:20px}
+  .exp-cards-sec .exp-head .h2{font-size:1.6rem}
+}
+html.a11y-contrast .exp-card{background:#000 !important;border-color:#ffe600 !important}
+html.a11y-contrast .exp-card .exp-caption{background:#000 !important;border-color:#ffe600 !important}
