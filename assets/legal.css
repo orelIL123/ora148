@@ -52,3 +52,7 @@ html.a11y-motion *{animation:none !important;transition:none !important}
 @media (max-width:600px){.a11y-panel{top:auto;bottom:10px;transform:translateY(16px)}.a11y-panel.open{transform:none}}
 :focus-visible{outline:3px solid #b8860b;outline-offset:3px;border-radius:4px}
 .lg-head :focus-visible{outline-color:#f2d878}
+/* v14: lawyer's final legal texts – numbered clauses */
+main p.cl{margin:6px 0}
+main p.upd-end{color:var(--muted);font-size:.92rem;margin-top:30px}
+footer .legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0}
