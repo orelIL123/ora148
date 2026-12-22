@@ -56,3 +56,4 @@ html.a11y-motion *{animation:none !important;transition:none !important}
 main p.cl{margin:6px 0}
 main p.upd-end{color:var(--muted);font-size:.92rem;margin-top:30px}
 footer .legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0}
+main a[href^="tel:"]{white-space:nowrap}
