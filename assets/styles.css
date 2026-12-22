@@ -1057,3 +1057,22 @@ html.a11y-contrast .apt-card{background:#000 !important;border-color:#ffe600 !im
 }
 html.a11y-contrast .exp-card{background:#000 !important;border-color:#ffe600 !important}
 html.a11y-contrast .exp-card .exp-caption{background:#000 !important;border-color:#ffe600 !important}
+
+/* ===== v15: cookie list inside "הגדרות עוגיות" (privacy policy 7.11) ===== */
+.cookie-banner .cb-list{flex:1 1 100%;max-height:min(46vh,380px);overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(236,212,138,.22)}
+.cookie-banner .cb-list:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.cookie-banner .cb-list-title{flex:none;font-size:.9rem;font-weight:600;color:var(--gold2);margin:0 0 6px}
+.cookie-banner .cb-table{width:100%;border-collapse:collapse;font-size:.8rem;line-height:1.45;color:rgba(255,255,255,.88)}
+.cookie-banner .cb-table th{text-align:right;font-weight:600;color:var(--gold2);padding:5px 8px;border-bottom:1px solid rgba(236,212,138,.3);white-space:nowrap}
+.cookie-banner .cb-table td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top;text-align:right}
+.cookie-banner .cb-table tr:last-child td{border-bottom:0}
+.cookie-banner .cb-list-note{flex:none;font-size:.76rem;line-height:1.5;color:rgba(255,255,255,.68);margin:8px 0 0}
+@media (max-width:600px){
+  .cookie-banner .cb-list{max-height:min(44vh,340px);padding:10px}
+  .cookie-banner .cb-table,.cookie-banner .cb-table tbody,.cookie-banner .cb-table tr,.cookie-banner .cb-table td{display:block;width:100%}
+  .cookie-banner .cb-table thead{display:none}
+  .cookie-banner .cb-table tr{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .cookie-banner .cb-table tr:last-child{border-bottom:0}
+  .cookie-banner .cb-table td{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:2px 0;border-bottom:0}
+  .cookie-banner .cb-table td::before{content:attr(data-l);color:var(--gold2);font-weight:600}
+}

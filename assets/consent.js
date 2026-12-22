@@ -78,7 +78,18 @@ const ORA_ANALYTICS = {
       '<div class="cb-btns"><button type="button" class="btn btn-gold" data-c="all">אישור הכול</button><button type="button" class="btn btn-gold" data-c="essential">חיוניות בלבד</button><button type="button" class="btn btn-gold" data-c="settings" aria-expanded="false" aria-controls="cbSettings">הגדרות</button></div>' +
       '<div class="cb-settings" id="cbSettings" hidden><label class="cb-opt"><input type="checkbox" disabled checked> <span>עוגיות חיוניות (תמיד פעילות)</span></label>' +
       '<label class="cb-opt"><input type="checkbox" id="cbAnalytics"> <span>עוגיות מדידה ושיווק (Google Analytics, Meta)</span></label>' +
-      '<button type="button" class="btn btn-gold" data-c="save">שמירת ההגדרות</button></div>';
+      '<button type="button" class="btn btn-gold" data-c="save">שמירת ההגדרות</button>' +
+      /* v15: list of cookies/storage actually used on the site (privacy policy 7.11) */
+      '<div class="cb-list" role="region" aria-label="רשימת העוגיות והאחסון באתר" tabindex="0">' +
+      '<p class="cb-list-title">העוגיות והאחסון באתר</p>' +
+      '<table class="cb-table"><thead><tr><th scope="col">שם</th><th scope="col">סוג</th><th scope="col">מפעיל</th><th scope="col">מטרה</th><th scope="col">משך שמירה</th></tr></thead><tbody>' +
+      '<tr><td data-l="שם"><bdi>ora148_consent</bdi></td><td data-l="סוג">חיונית · אחסון מקומי בדפדפן</td><td data-l="מפעיל">האתר (ORA148)</td><td data-l="מטרה">שמירת הבחירה בחלון העוגיות, כולל מועד הבחירה ותוכנה</td><td data-l="משך שמירה">עד 12 חודשים, או עד מחיקה בדפדפן</td></tr>' +
+      '<tr><td data-l="שם"><bdi>ora148_a11y</bdi></td><td data-l="סוג">חיונית · אחסון מקומי בדפדפן</td><td data-l="מפעיל">האתר (ORA148)</td><td data-l="מטרה">שמירת ההגדרות שנבחרו בתפריט הנגישות</td><td data-l="משך שמירה">עד איפוס הגדרות הנגישות או מחיקה בדפדפן</td></tr>' +
+      '<tr><td data-l="שם"><bdi>ora148_a11y_reopen</bdi>, <bdi>ora148_a11y_scroll</bdi></td><td data-l="סוג">חיונית · אחסון זמני בלשונית</td><td data-l="מפעיל">האתר (ORA148)</td><td data-l="מטרה">שמירת מיקום הגלישה ופתיחה מחדש של תפריט הנגישות לאחר רענון העמוד</td><td data-l="משך שמירה">עד סגירת הלשונית</td></tr>' +
+      '<tr><td data-l="שם"><bdi>_ga</bdi>, <bdi>_ga_66SBWWBCCD</bdi></td><td data-l="סוג">מדידה · עוגייה (רק לאחר אישור)</td><td data-l="מפעיל">Google Analytics (Google)</td><td data-l="מטרה">הבחנה בין מבקרים ומדידת השימוש באתר</td><td data-l="משך שמירה">עד 400 ימים (כ־13 חודשים), לפי הגדרות Google Analytics</td></tr>' +
+      '</tbody></table>' +
+      '<p class="cb-list-note">מפת Google המוטמעת בעמוד הבית היא רכיב של צד שלישי (Google). בעת טעינתה עשוי Google לקבל מידע טכני, כגון כתובת IP, בהתאם למדיניות שלו.</p>' +
+      '</div></div>';
     banner.addEventListener('click', e => {
       const c = e.target.closest('[data-c]'); if (!c) return;
       const k = c.dataset.c;
